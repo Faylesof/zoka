@@ -62,7 +62,7 @@ function baslat() {
   if (yeni.length < G.n) { yaz('gorulen', [...gorulen].filter(x => !hepsi.some(q => q.q === x))); yeni = kar(yeni).concat(kar(hepsi.filter(q => gorulen.has(q.q)))); }
   else yeni = kar(yeni);
   G.deste = yeni.slice(0, G.n); G.top = G.deste.length; G.no = 0; G.gid = Date.now().toString(36);
-  for (const p of oyuncular()) { p.puan = 0; p.kandir = 0; p.yut = 0; }
+  for (const p of oyuncular()) { p.puan = 0; p.kandir = 0; p.yut = 0; p.bil = 0; }
   yeniTur();
 }
 // Tek başına denemek için: bot yalan yazar ve rastgele oy verir
@@ -96,7 +96,7 @@ function goster() {
   for (const [id, i] of Object.entries(G.oy)) {
     const o = G.sec[i]; if (!o || !G.p[id]) continue;
     const ver = (k, n) => { if (G.p[k]) { G.p[k].puan += n; G.kaz[k] = (G.kaz[k] || 0) + n; } };
-    if (o.ok) ver(id, 1); else G.p[id].yut = (G.p[id].yut || 0) + 1;
+    if (o.ok) { ver(id, 1); G.p[id].bil = (G.p[id].bil || 0) + 1; } else G.p[id].yut = (G.p[id].yut || 0) + 1;
     if (!o.ok) for (const k of o.by) { ver(k, 2); if (G.p[k]) G.p[k].kandir++; }
   }
   G.f = 'sonuc'; G.bit = 0; yay();
@@ -147,7 +147,7 @@ function emojiGoster(m) {
 function gorunum() {
   const acik = G.f === 'sonuc', kim = G.f === 'yaz' ? G.sahte : G.oy;
   const s = { k: 's', s: an(), f: G.f, kur: ben.id, tur: G.gid ? turAdi() : '', no: G.no, top: G.top, sure: G.sure, kal: G.bit ? Math.max(0, G.bit - Date.now()) : 0, at: Object.keys(G.at), n: G.n,
-    p: oyuncular().map(p => ({ id: p.id, ad: p.ad, av: p.av, puan: p.puan, kan: p.kandir, yut: p.yut || 0, pk: p.pk || '', fv: p.fv || '', var: canli(p), ok: (G.f === 'yaz' || G.f === 'oy') && kim[p.id] != null, kaz: acik ? G.kaz[p.id] || 0 : 0 })) };
+    p: oyuncular().map(p => ({ id: p.id, ad: p.ad, av: p.av, puan: p.puan, kan: p.kandir, yut: p.yut || 0, bil: p.bil || 0, pk: p.pk || '', fv: p.fv || '', var: canli(p), ok: (G.f === 'yaz' || G.f === 'oy') && kim[p.id] != null, kaz: acik ? G.kaz[p.id] || 0 : 0 })) };
   if (G.q && G.f !== 'lobi' && G.f !== 'son') { s.c = G.q.c; s.q = G.q.q; }
   if (G.f === 'yaz') s.kotu = G.kotu;
   if (G.f === 'son') s.ozet = G.deste.map(q => ({ q: q.q, a: duzgun(q.a[0]) }));
@@ -298,7 +298,7 @@ function son() {
   <div class="rib">Oyun bitti</div><h1 style="font-size:36px;text-align:center">${w.map(p => esc(p.ad)).join(' ve ')} kazandı!</h1>
   <div class="kursu">${[u[1], u[0], u[2]].filter(Boolean).map(p => `<div class="r${yer(p)}">${yer(p) === 1 ? TAC : ''}${yuz(p.av, p)}<div>${esc(p.ad)}</div><div class="s"><b>${yer(p)}</b>${p.puan} puan</div></div>`).join('')}</div>
   <div class="enler">${en('kan', 'En usta yalancı', 'zokaya düşürdü')}${en('yut', 'En çok oltaya gelen', 'oltaya geldi')}</div>
-  <div class="kutu"><table><thead><tr><th scope="col">İsim</th><th scope="col">Zokaya düşürme</th><th scope="col">Oltaya gelme</th></tr></thead><tbody>${sira.map(p => `<tr><th scope="row">${esc(p.ad)}</th><td>${p.kan}</td><td>${p.yut}</td></tr>`).join('')}</tbody></table></div>${sira.length > 3 ? tablo(sira.slice(3)) : ''}${kurucu() ? '<button class="b" data-a="tekrar">Yeni oyuna hazırlan</button>' : '<p style="text-align:center">Yeni oyunu kuran kişi başlatacak.</p>'}`;
+  <div class="kutu"><table><thead><tr><th scope="col">İsim</th><th scope="col">Zokaya düşürme</th><th scope="col">Oltaya gelme</th><th scope="col">Doğru cevap</th></tr></thead><tbody>${sira.map(p => `<tr><th scope="row">${esc(p.ad)}</th><td>${p.kan}</td><td>${p.yut}</td><td>${p.bil}</td></tr>`).join('')}</tbody></table></div>${sira.length > 3 ? tablo(sira.slice(3)) : ''}${kurucu() ? '<button class="b" data-a="tekrar">Yeni oyuna hazırlan</button>' : '<p style="text-align:center">Yeni oyunu kuran kişi başlatacak.</p>'}`;
 }
 function ciz() {
   if (!kod) return giris();
