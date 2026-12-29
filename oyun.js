@@ -27,7 +27,7 @@ const an = () => (seq = Math.max(seq + 1, Date.now()));
 
 /* ---------- Kurucu: oyunun tek doğru hâli bu telefonda durur ---------- */
 const kurucu = () => !!G;
-const canli = p => p.id === ben.id || Date.now() - p.gor < 14000;
+const canli = p => p.bot || p.id === ben.id || Date.now() - p.gor < 14000;
 const oyuncular = () => Object.values(G.p);
 function kaydet() { yaz('oda-' + kod, G); }
 function baslat() {
@@ -41,11 +41,23 @@ function baslat() {
   for (const p of oyuncular()) { p.puan = 0; p.kandir = 0; }
   yeniTur();
 }
+// Tek başına denemek için: bot yalan yazar ve rastgele oy verir
+function botOyna() {
+  if (!G.p.bot || Date.now() < G.botT) return;
+  if (G.f === 'yaz' && G.sahte.bot == null) {
+    const adaylar = [...G.yem].reverse().concat(kar(Object.keys(SORULAR).flatMap(c => ayir(SORULAR[c], c)).map(q => q.a[0])).slice(0, 5));
+    G.sahte.bot = adaylar.find(t => !G.q.a.some(a => sade(a) === sade(t)));
+  } else if (G.f === 'oy' && G.oy.bot == null) {
+    G.oy.bot = kar(G.sec.map((o, i) => i).filter(i => !G.sec[i].by.includes('bot')))[0];
+  } else return;
+  hepsiMi(); yay();
+}
+const botBekle = () => { G.botT = Date.now() + 3000 + Math.random() * 4000; };
 function yeniTur() {
   if (G.no >= G.top) { G.f = 'son'; G.bit = 0; return yay(); }
   G.q = G.deste[G.no++]; G.f = 'yaz'; G.sahte = {}; G.oy = {}; G.kotu = {}; G.sec = []; G.kaz = {}; G.yem = kar(G.q.d);
   yaz('gorulen', [...new Set([...al('gorulen', []), G.q.q])]);
-  G.sure = G.sy; G.bit = Date.now() + G.sure * 1000; yay();
+  botBekle(); G.sure = G.sy; G.bit = Date.now() + G.sure * 1000; yay();
 }
 function oylama() {
   const m = new Map();
@@ -53,7 +65,7 @@ function oylama() {
   for (const [id, t] of Object.entries(G.sahte)) { const k = sade(t); if (m.has(k)) m.get(k).by.push(id); else m.set(k, { t: duzgun(t), by: [id] }); }
   const hedef = Math.max(4, Math.min(6, oyuncular().length + 1));
   for (const d of G.yem) if (m.size < hedef && !m.has(sade(d))) m.set(sade(d), { t: duzgun(d), by: [] });
-  G.sec = kar(m.values()); G.f = 'oy'; G.sure = G.so; G.bit = Date.now() + G.sure * 1000; yay();
+  G.sec = kar(m.values()); G.f = 'oy'; botBekle(); G.sure = G.so; G.bit = Date.now() + G.sure * 1000; yay();
 }
 function goster() {
   for (const [id, i] of Object.entries(G.oy)) {
@@ -134,6 +146,7 @@ async function gir(k, izle) {
     if (kurucu()) {
       if (ara > 4000) { if (G.bit) G.bit += ara; for (const p of oyuncular()) p.gor += ara; }
       if (G.bit && t >= G.bit && (G.f === 'yaz' || G.f === 'oy')) ilerle();
+      botOyna();
       if (n % 5 === 0) { hepsiMi(); yay(); }
     }
     if (n % 8 === 0) yolla();
@@ -190,7 +203,7 @@ function lobi() {
   <h3>Cevap yazma süresi</h3>${secim('sy', [45, 75, 120], G.sy, v => v + ' sn')}
   <h3>Konular</h3><div class="kat">${[...Object.keys(SORULAR), ...(oz ? ['Bizim sorular'] : [])].map(c => `<button data-a="kat" data-v="${c}" style="--c:${KAT[c][1]};--d:${KAT[c][2]}" class="${G.kat.includes(c) ? 'on' : ''}" aria-pressed="${G.kat.includes(c)}"><span>${KAT[c][0]}</span>${c}</button>`).join('')}</div>
   <details ${acikOzel ? 'open' : ''} id="ozelk"><summary>Kendi sorularını ekle${oz ? ' (' + oz + ')' : ''}</summary><p>Her satıra bir soru: soru | doğru cevap. İstersen ardından | ile yanlış şıklar ekle.</p><textarea id="ozel" aria-label="Kendi soruların" placeholder="Ayşe'nin ilk telefonu neydi? | Nokia 3310">${esc(al('ozel', ''))}</textarea><button class="g" data-a="ozel">Soruları kaydet</button></details>
-  <button class="b" data-a="basla" id="basla" ${S.p.length < 2 ? 'disabled' : ''}>${S.p.length < 2 ? 'En az 2 oyuncu gerekli' : 'Oyunu başlat'}</button>`;
+  <button class="b" data-a="basla" id="basla">${S.p.length < 2 ? 'Botla dene' : 'Oyunu başlat'}</button>${S.p.length < 2 ? '<p style="text-align:center">Arkadaşların katılınca bot olmadan başlarsın.</p>' : ''}`;
 }
 const soru = () => `<div class="q"><p>${esc(S.c)}</p><h2>${esc(S.q)}</h2></div>`;
 const cubuk = '<div class="bar" id="bar"><i></i></div>';
@@ -268,7 +281,7 @@ const EYLEM = {
   kat(v) { const i = G.kat.indexOf(v); if (i < 0) G.kat.push(v); else if (G.kat.length > 1) G.kat.splice(i, 1); yay(); },
   ozel() { const t = $('ozel').value, n = ayir(t, '').length; yaz('ozel', t); acikOzel = true; G.kat = G.kat.filter(c => c !== 'Bizim sorular'); if (n) G.kat.push('Bizim sorular'); if (!G.kat.length) G.kat = Object.keys(SORULAR); yay(); },
   at(v) { G.at[v] = 1; delete G.p[v]; yay(); },
-  basla() { if (oyuncular().length > 1) { const t = $('ozel'); if (t) yaz('ozel', t.value); baslat(); } }, ilerle, tekrar() { G.f = 'lobi'; G.bit = 0; for (const p of oyuncular()) if (!canli(p)) delete G.p[p.id]; yay(); },
+  basla() { const t = $('ozel'); if (t) yaz('ozel', t.value); if (oyuncular().length < 2) G.p.bot = { id: 'bot', bot: 1, ad: 'Bot', av: '🤖', puan: 0, kandir: 0, s: 0, gor: 0 }; baslat(); }, ilerle, tekrar() { G.f = 'lobi'; G.bit = 0; for (const p of oyuncular()) if (p.bot || !canli(p)) delete G.p[p.id]; yay(); },
   joker() { const g = tur.split('-')[0], j = al('joker', {}), n = j.g === g ? j.n : 0; if (n > 1) return; const i = [...S.p].findIndex(p => p.id === ben.id); yaz('joker', { g, n: n + 1 }); sahte = S.yem[Math.max(0, i) % S.yem.length]; sakla(); yolla(); ciz(); },
   degis() { taslak = sahte; sahte = ''; sakla(); yolla(); ciz(); const c = $('cevap'); c && (c.value = taslak, c.focus()); },
   oy(v) { oy = +v; sakla(); yolla(); ciz(); }
