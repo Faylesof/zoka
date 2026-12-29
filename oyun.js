@@ -152,39 +152,44 @@ function cik() {
 }
 
 /* ---------- Ekranlar ---------- */
-const DENIZ = `<div class="sea" aria-hidden="true"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#5fd0cb"/><stop offset="1" stop-color="#08606b"/></linearGradient></defs>
-<path fill="#ffe39a" d="M0 0h640v80H0z"/><circle cx="505" cy="58" r="34" fill="#ff8a5c"/><path fill="url(#g)" d="M-20 66q40-18 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0V360H-20z"/>
-<path fill="#0e7d86" opacity=".55" d="M0 250q90-70 190-20t210-10 240 10v130H0z"/><path fill="#075460" d="M0 318q120-50 250-14t390-22v78H0z"/>
-<path d="M318-5v138" stroke="#fff" stroke-width="3"/><circle cx="318" cy="66" r="15" fill="#fff"/><path d="M303 66a15 15 0 0 1 30 0z" fill="#ff5b45"/>
-<path d="M318 143v66a27 27 0 0 1-54 0l0-10 17 15" fill="none" stroke="#07303a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="318" cy="137" r="8" fill="none" stroke="#07303a" stroke-width="5"/>
-<g><path fill="#c9361f" d="M136 214l-66-46q14 44-4 92z"/><path fill="#ff5b45" d="M112 214q46-68 118-52 34 8 50 38l-28 14 22 16q-22 38-70 40-54 0-92-56z"/><path fill="#c9361f" d="M112 214q54 34 162 16-22 38-70 40-54 0-92-56z"/><path fill="#ffd34d" d="M160 168q28-36 66-7-30 0-66 7z"/><path fill="#ffd34d" d="M172 216q-34 4-40 34 32 4 56-24z"/><circle cx="231" cy="190" r="14" fill="#fff"/><circle cx="236" cy="190" r="7" fill="#07303a"/></g>
-<g fill="#ffd34d"><path d="M470 196q34-32 74 0-40 32-74 0zM540 196l28-20v40z"/><path d="M520 262q22-20 48 0-26 20-48 0zM566 262l18-13v26z" opacity=".7"/></g><g fill="#07303a"><circle cx="487" cy="192" r="4"/><circle cx="532" cy="259" r="3"/></g>
-<path d="M420 330q-18-34 0-62t0-50M446 326q18-28 2-54" fill="none" stroke="#1ea07f" stroke-width="10" stroke-linecap="round"/><g fill="none" stroke="#fff" stroke-width="3" opacity=".7"><circle cx="296" cy="150" r="6"/><circle cx="284" cy="124" r="9"/><circle cx="380" cy="230" r="7"/></g></svg></div>`;
-const kisi = id => { const p = S.p.find(x => x.id === id); return p ? esc(p.av + ' ' + p.ad) : 'ayrılan oyuncu'; };
+const BALIK = `<svg viewBox="58 20 290 250" aria-hidden="true"><path d="M318 0v138" stroke="#fff" stroke-width="4"/><circle cx="318" cy="66" r="15" fill="#fff"/><path d="M303 66a15 15 0 0 1 30 0z" fill="#ff4d6d"/><path d="M318 143v66a27 27 0 0 1-54 0l0-10 17 15" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="318" cy="137" r="8" fill="none" stroke="#fff" stroke-width="5"/><path fill="#d17a08" d="M136 214l-66-46q14 44-4 92z"/><path fill="#ffb52e" d="M112 214q46-68 118-52 34 8 50 38l-28 14 22 16q-22 38-70 40-54 0-92-56z"/><path fill="#e88f12" d="M112 214q54 34 162 16-22 38-70 40-54 0-92-56z"/><path fill="#ff5fa8" d="M160 168q28-36 66-7-30 0-66 7zM172 216q-34 4-40 34 32 4 56-24z"/><circle cx="231" cy="190" r="14" fill="#fff"/><circle cx="236" cy="190" r="7" fill="#1b2768"/></svg>`;
+const ciz1 = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IK = { kur: ciz1('<path d="M12 4v16M4 12h16"/>'), katil: ciz1('<circle cx="9" cy="8" r="4"/><path d="M2 20q1-6 7-6t7 6M19 8v6M16 11h6"/>'), izle: ciz1('<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 22h8"/>'), x: ciz1('<path d="M6 6l12 12M18 6L6 18"/>').replace('<svg', '<svg width="22" height="22"') };
+const KAT = { 'Tuhaf ama gerçek': ['🤯', '#f0592b', '#b8330d'], 'Hayvanlar': ['🦊', '#1a9a63', '#0b6a42'], 'Coğrafya': ['🌍', '#2284d8', '#135a9e'], 'Tarih': ['🏺', '#b06a24', '#7c4410'], 'Yeme içme': ['🍕', '#dd3557', '#a3183a'], 'Bilim': ['🔬', '#7a48e0', '#5226ad'], 'Eski kelimeler': ['📜', '#8a6420', '#5f420d'], 'Film ve ekran': ['🎬', '#c93292', '#8f1b66'], 'Spor': ['⚽', '#0f8f98', '#07626a'], 'Bizim sorular': ['✏️', '#5a6580', '#3b4460'] };
+const yuz = av => `<span class="a">${av}</span>`;
+const kisiAv = id => { const p = S.p.find(x => x.id === id); return p ? yuz(p.av) : ''; };
+const X = '<button class="x" data-a="cik" aria-label="Çık">' + IK.x + '</button>';
+let mod = 'kur';
+const ad = id => { const p = S.p.find(x => x.id === id); return p ? esc(p.ad) : 'ayrılan oyuncu'; };
 const baglanti = () => location.origin + location.pathname + '#' + kod;
 let davetKodu = '';
 function giris() {
-  const h = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+  let h = ''; try { h = decodeURIComponent(location.hash.slice(1)).toUpperCase(); } catch {}
   davetKodu = /^[A-Z]{5}$/.test(h) ? h : '';
+  const ad = $('ad') ? $('ad').value : ben.ad, kd = $('kod') ? $('kod').value : '';
+  document.body.dataset.f = 'giris';
   set($('top'), ''); set($('strip'), ''); set($('net'), '');
   const devam = davetKodu && al('oda-' + davetKodu, null);
-  set($('main'), DENIZ + `<div><h1 style="font-size:52px">Zoka</h1><p>Zor soruya inandırıcı bir yalan uydur. Zokayı yutan her arkadaşın sana 2 puan, doğruyu bulmak 1 puan.</p></div>
-  <input type="text" id="ad" maxlength="14" placeholder="Adın" aria-label="Adın" autocomplete="off" value="${esc(ben.ad)}">
-  <div class="av" role="group" aria-label="Simgen">${AV.map(a => `<button data-a="av" data-v="${a}" class="${a === ben.av ? 'on' : ''}" aria-pressed="${a === ben.av}">${a}</button>`).join('')}</div>
-  ${davetKodu ? `<button class="b" data-a="katil">${devam ? 'Oyununa geri dön' : davetKodu + ' oyununa katıl'}</button><div class="row"><button class="link" data-a="izle">TV'de göster</button><button class="link" data-a="kur">Yeni oyun kur</button></div>`
-  : `<button class="b" data-a="kur">Oyun kur</button><div class="row"><input type="text" id="kod" maxlength="5" placeholder="Oyun kodu" aria-label="Oyun kodu" autocapitalize="characters" autocomplete="off"><button class="b y fit" data-a="katil">Katıl</button></div><button class="link" data-a="izle">Kodu yaz, TV'de sadece göster</button>`}
+  const m = (v, c, t) => `<button class="${c} ${mod === v ? 'on' : ''}" data-a="mod" data-v="${v}" aria-pressed="${mod === v}">${IK[v]}${t}</button>`;
+  const kodKutu = '<input type="text" id="kod" maxlength="5" placeholder="5 harfli oyun kodu" aria-label="Oyun kodu" autocapitalize="characters" autocomplete="off">';
+  set($('main'), `<div class="hero">${BALIK}<h1>Zoka</h1><p>Yalanını yaz, arkadaşlarına yuttur, en çok puanı topla!</p></div>
+  <input type="text" id="ad" maxlength="14" placeholder="Adın" aria-label="Adın" autocomplete="off">
+  <div class="av" role="group" aria-label="Simgen">${AV.map(a => `<button data-a="av" data-v="${a}" class="${a === ben.av ? 'on' : ''}" aria-pressed="${a === ben.av}" aria-label="${a}">${yuz(a)}</button>`).join('')}</div>
+  ${davetKodu ? `<div class="rib">Oyun ${davetKodu}</div><button class="b" data-a="katil">${devam ? 'Oyununa geri dön' : 'Oyuna katıl'}</button><div style="display:flex;justify-content:center;gap:18px"><button class="link" data-a="izle">TV'de göster</button><button class="link" data-a="kur">Yeni oyun kur</button></div>`
+  : `<div class="rib">Modunu seç</div><div class="mod">${m('katil', 'm1', 'Oyuna katıl')}${m('kur', 'm2', 'Oyun kur')}${m('izle', 'm3', "TV'de göster")}</div>${mod === 'kur' ? '' : kodKutu}<button class="b" data-a="${mod}">${{ kur: 'Oyun oluştur', katil: 'Katıl', izle: 'Bu ekranda göster' }[mod]}</button>`}
   <p id="hata" class="warn" role="alert" hidden></p>`);
+  $('ad').value = ad; if ($('kod')) $('kod').value = kd;
 }
 function qr() { const q = qrcode(0, 'M'); q.addData(baglanti()); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
 const secim = (a, dizi, deger, yazi) => `<div class="chips">${dizi.map(v => `<button data-a="${a}" data-v="${v}" class="${v === deger ? 'on' : ''}" aria-pressed="${v === deger}">${yazi(v)}</button>`).join('')}</div>`;
 function lobi() {
-  let h = `<div class="inv"><div class="qr">${qr()}</div><div><p>Oyun kodu</p><p class="code">${kod}</p>${tv ? '<p>Telefonunla kareyi okut</p>' : '<button class="g" data-a="davet">Davet linki gönder</button>'}</div></div>`;
+  let h = `<div class="kutu inv"><div class="qr">${qr()}</div><div><p>Oyun kodu</p><p class="code">${kod}</p>${tv ? '<p>Telefonunla kareyi okut</p>' : '<button class="g" data-a="davet">Davet linki gönder</button>'}</div></div>`;
   if (!kurucu()) return h + `<div class="wait"><p class="big">${tv ? 'Oyuncular geliyor' : 'İçeridesin'}</p><p>Oyunu kuran kişi başlatınca soru burada açılacak.</p></div>`;
   const oz = ayir(al('ozel', ''), '').length;
   return h + `<h3>Soru sayısı</h3>${secim('n', [5, 10, 15, 20], G.n, v => v)}
-  <h3>Cevap yazma süresi</h3>${secim('sy', [45, 75, 120], G.sy, v => v + ' saniye')}
-  <h3>Konular</h3><div class="chips">${[...Object.keys(SORULAR), ...(oz ? ['Bizim sorular'] : [])].map(c => `<button data-a="kat" data-v="${c}" class="${G.kat.includes(c) ? 'on' : ''}" aria-pressed="${G.kat.includes(c)}">${c}</button>`).join('')}</div>
-  <details ${acikOzel ? 'open' : ''} id="ozelk"><summary>Kendi sorularını ekle${oz ? ' (' + oz + ')' : ''}</summary><p style="margin-bottom:8px">Her satıra bir soru: soru | doğru cevap. İstersen ardından | ile yanlış şıklar ekle.</p><textarea id="ozel" aria-label="Kendi soruların" placeholder="Ayşe'nin ilk telefonu neydi? | Nokia 3310">${esc(al('ozel', ''))}</textarea><button class="g" data-a="ozel">Soruları kaydet</button></details>
+  <h3>Cevap yazma süresi</h3>${secim('sy', [45, 75, 120], G.sy, v => v + ' sn')}
+  <h3>Konular</h3><div class="kat">${[...Object.keys(SORULAR), ...(oz ? ['Bizim sorular'] : [])].map(c => `<button data-a="kat" data-v="${c}" style="--c:${KAT[c][1]};--d:${KAT[c][2]}" class="${G.kat.includes(c) ? 'on' : ''}" aria-pressed="${G.kat.includes(c)}"><span>${KAT[c][0]}</span>${c}</button>`).join('')}</div>
+  <details ${acikOzel ? 'open' : ''} id="ozelk"><summary>Kendi sorularını ekle${oz ? ' (' + oz + ')' : ''}</summary><p>Her satıra bir soru: soru | doğru cevap. İstersen ardından | ile yanlış şıklar ekle.</p><textarea id="ozel" aria-label="Kendi soruların" placeholder="Ayşe'nin ilk telefonu neydi? | Nokia 3310">${esc(al('ozel', ''))}</textarea><button class="g" data-a="ozel">Soruları kaydet</button></details>
   <button class="b" data-a="basla" id="basla" ${S.p.length < 2 ? 'disabled' : ''}>${S.p.length < 2 ? 'En az 2 oyuncu gerekli' : 'Oyunu başlat'}</button>`;
 }
 const soru = () => `<div class="q"><p>${esc(S.c)}</p><h2>${esc(S.q)}</h2></div>`;
@@ -195,33 +200,46 @@ function yazma() {
   let h = soru() + cubuk;
   if (tv) return h + '<div class="wait"><p class="big">Yalanlar yazılıyor</p></div>';
   if (sahte) h += `<div class="wait"><p class="big">Oltayı attın</p><p>Senin yalanın: ${esc(duzgun(sahte))}</p><button class="link" data-a="degis">Değiştir</button></div>`;
-  else h += (uyari ? `<p class="warn" role="alert">${uyari}</p>` : '') + `<form id="f" class="list"><input type="text" id="cevap" maxlength="60" placeholder="İnandırıcı bir yalan yaz" aria-label="Uydurma cevabın" autocomplete="off" enterkeyhint="send"><button class="b">Oltayı at</button></form>${kalan > 0 && S.yem.length ? `<button class="g" data-a="joker">Aklıma gelmedi, sen öner (${kalan} hak)</button>` : ''}`;
+  else h += (uyari ? `<p class="warn" role="alert">${uyari}</p>` : '') + `<form id="f" class="list"><input type="text" id="cevap" maxlength="60" placeholder="İnandırıcı bir yalan yaz" aria-label="Uydurma cevabın" autocomplete="off" enterkeyhint="send"><button class="b">Oltayı at</button></form>${kalan > 0 && S.yem.length ? `<button class="g" data-a="joker">Joker: bana yalan öner (${kalan} hak)</button>` : ''}`;
   return h + atla('Beklemeden oylamaya geç');
 }
 function oylamaEk() {
   const benim = sade(sahte);
   return soru() + cubuk + `<h3 style="margin:0">${tv ? 'Hangisi doğru?' : oy == null ? 'Sence hangisi doğru?' : 'Seçtin. Süre bitene kadar değiştirebilirsin.'}</h3><div class="list">${S.sec.map((o, i) => tv ? `<div class="o">${esc(o.t)}</div>` : benim && sade(o.t) === benim ? `<button class="o me" disabled>${esc(o.t)}<small>Bu senin yalanın</small></button>` : `<button class="o ${oy === i ? 'on' : ''}" data-a="oy" data-v="${i}" aria-pressed="${oy === i}">${esc(o.t)}</button>`).join('')}</div>` + atla('Beklemeden sonucu göster');
 }
-const tablo = (kazanan) => { const p = [...S.p].sort((a, b) => b.puan - a.puan); return `<div class="tab">${p.map(x => `<div class="${kazanan && x.puan === p[0].puan ? 'w' : ''}"><span>${x.av}</span><span>${esc(x.ad)}</span>${x.kaz ? `<i>+${x.kaz}</i>` : ''}<b>${x.puan}</b></div>`).join('')}</div>`; };
+const tablo = p => `<div class="tab">${[...p].sort((a, b) => b.puan - a.puan).map(x => `<div>${yuz(x.av)}<span>${esc(x.ad)}</span>${x.kaz ? `<i>+${x.kaz}</i>` : ''}<b>${x.puan}</b></div>`).join('')}</div>`;
+function bana(i) {
+  if (tv || !S.p.some(p => p.id === ben.id)) return '';
+  const n = S.sec.filter(o => !o.ok && o.by.includes(ben.id)).reduce((t, o) => t + o.sc.length, 0), d = S.sec.some(o => o.ok && o.sc.includes(ben.id)), y = S.sec.find(o => !o.ok && o.sc.includes(ben.id));
+  return `<div class="kutu bana" style="--i:${i}">${n ? `<div class="rib k">Harikasın</div><b>${n} kişiye yutturdun!</b><span class="pill">${n * 2} puan</span>` : ''}${d ? '<b>Doğru cevabı bildin</b><span class="pill">1 puan</span>' : ''}${y ? '<b>Zokayı yuttun!</b>' : !n && !d ? '<b>Bu tur puan yok</b>' : ''}</div>`;
+}
 function sonuc() {
   const l = S.sec.filter(o => !o.ok && (o.by.length || o.sc.length)).sort((a, b) => a.sc.length - b.sc.length).concat(S.sec.filter(o => o.ok));
-  return soru() + `<div class="list rev">${l.map((o, i) => `<div class="o ${o.ok ? 'true' : o.sc.length ? 'bait' : ''}" style="--i:${i}">${esc(o.t)}<small>${o.ok ? 'Doğru cevap. ' + (o.sc.length ? 'Bilen: ' + o.sc.map(kisi).join(', ') : 'Kimse bilemedi!') : (o.by.length ? 'Uyduran: ' + o.by.map(kisi).join(', ') : 'Oyunun yemi') + '. ' + (o.sc.length ? 'Zokayı yutan: ' + o.sc.map(kisi).join(', ') : 'Kimse yutmadı.')}</small></div>`).join('')}</div>
-  <h3>Puanlar</h3>${tablo()}${kurucu() ? `<button class="b" data-a="ilerle">${S.no >= S.top ? 'Kazananı göster' : 'Sıradaki soru'}</button>` : ''}`;
+  const enCok = Math.max(0, ...l.filter(o => !o.ok && o.by.length).map(o => o.sc.length));
+  return soru() + `<div class="list rev" style="margin-top:12px">${l.map((o, i) => `<div class="o ${o.ok ? 'true' : o.sc.length ? 'bait' : ''}" style="--i:${i}">${o.by.length && !o.ok ? kisiAv(o.by[0]) : ''}${!o.ok && o.by.length && enCok && o.sc.length === enCok ? '<span class="rib m">En çok yutturan</span>' : ''}${esc(o.t)}<small>${o.ok ? 'Doğru cevap. ' + (o.sc.length ? 'Bilen: ' + o.sc.map(ad).join(', ') : 'Kimse bilemedi!') : (o.by.length ? 'Uyduran: ' + o.by.map(ad).join(', ') : 'Oyunun yemi') + '. ' + (o.sc.length ? 'Yutan: ' + o.sc.map(ad).join(', ') : 'Kimse yutmadı.')}</small>${o.sc.length ? `<div class="kim">${o.sc.map(kisiAv).join('')}</div>` : ''}</div>`).join('')}</div>
+  ${bana(l.length)}<h3>Puanlar</h3>${tablo(S.p)}${kurucu() ? `<button class="b" data-a="ilerle">${S.no >= S.top ? 'Kazananı göster' : 'Sıradaki soru'}</button>` : ''}`;
 }
+const TAC = '<svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30L2 8l12 9L24 2l10 15 12-9-2 22z" fill="#ffc93c" stroke="#d17a08" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="22" r="4" fill="#ff5fa8"/></svg>';
 function son() {
-  const m = Math.max(...S.p.map(p => p.puan)), w = S.p.filter(p => p.puan === m), k = [...S.p].sort((a, b) => b.kan - a.kan)[0];
-  return `<div class="wait"><p style="font-size:84px;line-height:1.1">${w.map(p => p.av).join('')}</p><h1 style="font-size:42px">${w.map(p => esc(p.ad)).join(' ve ')} kazandı</h1>${k && k.kan ? `<p>En usta yalancı: ${esc(k.ad)}, ${k.kan} kez kandırdı.</p>` : ''}</div>${tablo(true)}${kurucu() ? '<button class="b" data-a="tekrar">Yeni oyuna hazırlan</button>' : '<p style="text-align:center">Yeni oyunu kuran kişi başlatacak.</p>'}`;
+  const sira = [...S.p].sort((a, b) => b.puan - a.puan), yer = x => 1 + S.p.filter(p => p.puan > x.puan).length;
+  const w = sira.filter(p => yer(p) === 1), k = [...S.p].sort((a, b) => b.kan - a.kan)[0], u = sira.slice(0, 3);
+  const renk = ['#ffd75e', '#ff5fa8', '#7ed639', '#5fc8ff', '#fff'];
+  return `<div class="konf" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="left:${i * 37 % 100}%;background:${renk[i % 5]};animation-delay:${(i * 13 % 30) / 10}s"></i>`).join('')}</div>
+  <div class="rib">Oyun bitti</div><h1 style="font-size:36px;text-align:center">${w.map(p => esc(p.ad)).join(' ve ')} kazandı!</h1>
+  <div class="kursu">${[u[1], u[0], u[2]].filter(Boolean).map(p => `<div class="r${yer(p)}">${yer(p) === 1 ? TAC : ''}${yuz(p.av)}<div>${esc(p.ad)}</div><div class="s"><b>${yer(p)}</b>${p.puan} puan</div></div>`).join('')}</div>
+  ${k && k.kan ? `<p class="kutu" style="text-align:center">En usta yalancı: ${esc(k.ad)}, ${k.kan} kez yutturdu.</p>` : ''}${sira.length > 3 ? tablo(sira.slice(3)) : ''}${kurucu() ? '<button class="b" data-a="tekrar">Yeni oyuna hazırlan</button>' : '<p style="text-align:center">Yeni oyunu kuran kişi başlatacak.</p>'}`;
 }
 function ciz() {
   if (!kod) return giris();
-  if (atildi) { set($('top'), '<b>Zoka</b><div class="r"><button class="g s" data-a="cik">Ana sayfa</button></div>'); set($('strip'), ''); return set($('main'), '<div class="wait"><p class="big">Oyundan çıkarıldın</p></div>'); }
+  if (atildi) { set($('top'), X + '<b>Zoka</b>'); set($('strip'), ''); return set($('main'), '<div class="wait"><p class="big">Oyundan çıkarıldın</p></div>'); }
   const oyunda = S && (S.f === 'yaz' || S.f === 'oy' || S.f === 'sonuc');
-  set($('top'), `<b>${oyunda ? S.no + ' / ' + S.top : 'Zoka'}</b><span id="sn"></span><div class="r">${oyunda ? '<span>' + kod + '</span>' : ''}<button class="g s" data-a="cik">Çık</button></div>`);
+  document.body.dataset.f = S ? S.f : 'lobi';
+  set($('top'), X + (oyunda ? `<span id="sn" class="pill"></span><span class="pill r">${S.no} / ${S.top}</span>` : '<b>Zoka</b>'));
   if (!S) { set($('strip'), ''); return set($('main'), `<div class="wait"><p class="big">${kod} aranıyor</p><p>Oyunu kuran telefonda sayfanın açık olması gerekiyor. Kodun doğru olduğuna da bak.</p></div>`); }
   const oc = document.activeElement && document.activeElement.id;
   const c = $('cevap'); if (c) taslak = c.value; else if (uyari) taslak = '';
   if (set($('main'), { lobi, yaz: yazma, oy: oylamaEk, sonuc, son }[S.f]())) { const y = $('cevap'); if (y) { y.value = taslak; if (oc === 'cevap') y.focus(); } }
-  set($('strip'), S.f === 'sonuc' || S.f === 'son' ? '' : S.p.map(p => `<div class="p ${p.ok ? 'done' : ''} ${p.var ? '' : 'off'}"><span>${p.av}</span><span>${esc(p.ad)}</span>${S.f === 'lobi' ? '' : `<em>${p.puan}</em>`}${p.ok ? '<span aria-label="hazır">✓</span>' : ''}${kurucu() && p.id !== ben.id && S.f === 'lobi' ? `<button data-a="at" data-v="${esc(p.id)}" aria-label="${esc(p.ad)} oyuncusunu çıkar">✕</button>` : ''}</div>`).join(''));
+  set($('strip'), S.f === 'sonuc' || S.f === 'son' ? '' : S.p.map(p => `<div class="p ${p.ok ? 'done' : ''} ${p.var ? '' : 'off'}">${yuz(p.av)}${p.ok ? '<span class="tik" aria-label="hazır">✓</span>' : ''}<span class="n">${esc(p.ad)}</span>${S.f === 'lobi' ? '' : `<em>${p.puan}</em>`}${kurucu() && p.id !== ben.id && S.f === 'lobi' ? `<button data-a="at" data-v="${esc(p.id)}" aria-label="${esc(p.ad)} oyuncusunu çıkar"></button>` : ''}</div>`).join(''));
   sayac();
 }
 function sayac() {
@@ -229,12 +247,13 @@ function sayac() {
   const kop = !kurucu() && S && Date.now() - sonDurum > 9000;
   set($('net'), !oda.bagli() ? 'Bağlanıyor…' : kop && !atildi ? 'Oyunu kuran telefondan ses yok. Ekranı açılınca oyun kaldığı yerden sürer.' : '');
   const k = bitis && !kop ? Math.max(0, bitis - Date.now()) : 0, b = $('bar');
-  if ($('sn')) $('sn').textContent = bitis ? Math.ceil(k / 1000) + ' sn' : '';
+  if ($('sn')) { const n = Math.ceil(k / 1000); $('sn').textContent = bitis ? (n / 60 | 0) + ':' + String(n % 60).padStart(2, '0') : ''; $('sn').classList.toggle('low', !!bitis && k < 10000); }
   if (b) { b.firstChild.style.transform = `scaleX(${Math.min(1, k / 1000 / S.sure)})`; b.classList.toggle('low', k < 10000); }
 }
 const hata = t => { const e = $('hata'); e.textContent = t; e.hidden = false; e.scrollIntoView({ block: 'nearest' }); };
 const EYLEM = {
-  av(v) { ben.av = v; yaz('ben', ben); const a = $('ad').value, k = $('kod') && $('kod').value; ben.ad = a; giris(); $('ad').value = a; if (k) $('kod').value = k; },
+  av(v) { ben.av = v; yaz('ben', ben); giris(); },
+  mod(v) { mod = v; giris(); if (v !== 'kur') $('kod').focus(); },
   kur() {
     if (!adAl()) return;
     const k = Array.from(crypto.getRandomValues(new Uint32Array(5)), x => HARF[x % HARF.length]).join('');
