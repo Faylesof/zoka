@@ -45,7 +45,7 @@ function ozelEkle() {
 const ben = al('ben', null) || { id: Math.random().toString(36).slice(2, 10), ad: '', av: AV[Math.random() * AV.length | 0] };
 yaz('ben', ben);
 let kod = '', oda = null, G = null, S = null, sonDurum = 0, bitis = 0, saat = null;
-let tur = '', sahte = '', den = 0, oy = null, uyari = '', seq = 0, acikOzel = false, acikOzet = false, taslak = '', atildi = false;
+let tur = '', sahte = '', den = 0, oy = null, uyari = '', seq = 0, acikOzel = false, acikOzet = false, odaAcik = false, taslak = '', atildi = false;
 const an = () => (seq = Math.max(seq + 1, Date.now()));
 
 /* ---------- Kurucu: oyunun tek doğru hâli bu telefonda durur ---------- */
@@ -158,7 +158,7 @@ function durum(s) {
 }
 const sakla = () => yaz('cevap', { tur, f: sahte, d: den, o: oy });
 async function gir(k) {
-  kod = k; atildi = false; S = null; tur = ''; sahte = ''; oy = null; sonDurum = Date.now();
+  kod = k; atildi = odaAcik = false; ilk.clear(); S = null; tur = ''; sahte = ''; oy = null; sonDurum = Date.now();
   G = al('oda-' + kod, null);
   history.replaceState(null, '', location.pathname + location.search + '#' + kod);
   if (G) for (const p of oyuncular()) if (p.id !== ben.id) p.gor = Date.now();
@@ -223,22 +223,28 @@ function qr() { const q = qrcode(0, 'M'); q.addData(baglanti()); q.make(); retur
 const secim = (a, dizi, deger, yazi) => `<div class="chips">${dizi.map(v => `<button data-a="${a}" data-v="${v}" class="${v === deger ? 'on' : ''}" aria-pressed="${v === deger}">${yazi(v)}</button>`).join('')}</div>`;
 function lobi() {
   let h = `<div class="kutu inv"><div class="qr">${qr()}</div><div><p>Oyun kodu</p><p class="code">${kod}</p><button class="g" data-a="davet">Davet linki gönder</button></div></div>`;
-  if (!kurucu()) return h + `<div class="wait"><p class="big">İçeridesin</p><p>Oyunu kuran kişi başlatınca soru burada açılacak.</p></div>`;
+  if (!kurucu()) return h + `<div class="wait" style="padding:4px 0 0"><p class="big">İçeridesin</p><p>Oyunu kuran kişi başlatınca soru burada açılacak.</p></div>${lobiOda()}`;
+  const basla = `<button class="b" data-a="basla" id="basla" ${S.p.length < 2 ? 'disabled' : ''}>${S.p.length < 2 ? 'En az 2 oyuncu gerekli' : 'Oyunu başlat'}</button>`;
+  h += `<div class="chips" role="group" aria-label="Görünüm"><button data-a="gor" data-v="ayar" class="${odaAcik ? '' : 'on'}" aria-pressed="${!odaAcik}">Ayarlar</button><button data-a="gor" data-v="oda" class="${odaAcik ? 'on' : ''}" aria-pressed="${odaAcik}">Odayı gör (${S.p.length})</button></div>`;
+  if (odaAcik) return h + lobiOda() + basla;
   const ol = ozel(), oz = ol.length;
   return h + `<h3>Soru sayısı</h3>${secim('n', [5, 10, 15, 20], G.n, v => v)}
   <h3>Cevap yazma süresi</h3>${secim('sy', [45, 75, 120], G.sy, v => v + ' sn')}
   <h3>Konular</h3><div class="kat">${[...Object.keys(SORULAR), ...(oz ? ['Bizim sorular'] : [])].map(c => `<button data-a="kat" data-v="${c}" style="--c:${KAT[c][1]};--d:${KAT[c][2]}" class="${G.kat.includes(c) ? 'on' : ''}" aria-pressed="${G.kat.includes(c)}"><span>${KAT[c][0]}</span>${c}</button>`).join('')}</div>
   <details ${acikOzel ? 'open' : ''} id="ozelk"><summary>Kendi sorularını ekle${oz ? ' (' + oz + ')' : ''}</summary><form id="ozf" class="list"><label>Soru<input type="text" id="ozs" maxlength="200" placeholder="Ayşe'nin ilk telefonu neydi?" autocomplete="off"></label><label>Doğru cevap<input type="text" id="ozc" maxlength="60" placeholder="nokia 3310" autocomplete="off" autocapitalize="none"></label><button class="g">Soruyu ekle</button></form>${oz ? `<ul class="ozl">${ol.map((x, i) => `<li><span>${esc(x.q)}<b>${esc(duzgun(x.a))}</b></span><button data-a="ozsil" data-v="${i}" aria-label="Soruyu sil">✕</button></li>`).join('')}</ul>` : ''}</details>
-  <button class="b" data-a="basla" id="basla" ${S.p.length < 2 ? 'disabled' : ''}>${S.p.length < 2 ? 'En az 2 oyuncu gerekli' : 'Oyunu başlat'}</button>`;
+  ${basla}`;
 }
 const soru = () => `<div class="q"><p>${esc(S.c)}</p><h2>${esc(S.q)}</h2></div>`;
 const cubuk = '<div class="bar" id="bar"><i></i></div>';
-const ODA = '<svg class="dekor" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#7d3fd6" d="M0 0h400v205H0z"/><path fill="#6c2fc4" d="M40 0h40v205H40zM120 0h40v205h-40zM200 0h40v205h-40zM280 0h40v205h-40zM360 0h40v205h-40z"/><path fill="#c98046" d="M0 205h400v95H0z"/><path fill="#b36d37" d="M0 235h400v4H0zM0 268h400v4H0z"/><path fill="#fff" d="M0 199h400v9H0z"/><rect x="28" y="22" width="92" height="72" rx="8" fill="#fff"/><path fill="#1d2f86" d="M35 29h36v58H35zM77 29h36v58H77z"/><circle cx="96" cy="46" r="9" fill="#ffe08a"/><rect x="286" y="28" width="82" height="56" rx="6" fill="#ffb52e"/><path fill="#5fc8ff" d="M293 35h68v42h-68z"/><path fill="#ff8a3c" d="M306 56q16-16 34 0-18 16-34 0zM338 56l12-9v18z"/><path d="M200 0v26" stroke="#fff" stroke-width="3"/><path fill="#ffd75e" d="M176 48q4-24 24-24t24 24z"/><ellipse cx="200" cy="262" rx="150" ry="28" fill="#e02f8a"/><ellipse cx="200" cy="262" rx="124" ry="21" fill="#ff6fb5"/></svg>';
-function odam() {
-  const n = S.p.filter(p => p.ok).length;
-  return `<div class="oda">${ODA}<div class="kisiler">${S.p.map(p => `<div class="${p.ok ? 'in' : 'yok'}" data-k="${esc(p.id)}">${yuz(p.av)}<b>${esc(p.ad)}</b><small>${p.ok ? 'hazır' : p.var ? 'yazıyor…' : 'bağlı değil'}</small></div>`).join('')}</div></div>
-  <p style="text-align:center">${n} / ${S.p.length} kişi yalanını yazdı</p><div class="emo" role="group" aria-label="Odaya emoji at">${EMO.map(e => `<button data-a="emoji" data-v="${e}" aria-label="${e} at">${e}</button>`).join('')}</div>`;
+// Herkesin bir karede göründüğü oda; lobide ve cevap beklerken kullanılır
+const ilk = new Map();
+function odaKutu(durum) {
+  const t = Date.now();
+  return `<div class="oda"><div class="kisiler">${S.p.map(p => { if (!ilk.has(p.id)) ilk.set(p.id, t); const [c, y] = durum(p); return `<div class="${c}${t - ilk.get(p.id) < 700 ? ' yeni' : ''}" data-k="${esc(p.id)}">${yuz(p.av)}<b>${esc(p.ad)}</b><small>${y}</small></div>`; }).join('')}</div></div>
+  <div class="emo" role="group" aria-label="Odaya emoji at">${EMO.map(e => `<button data-a="emoji" data-v="${e}" aria-label="${e} at">${e}</button>`).join('')}</div>`;
 }
+const lobiOda = () => odaKutu(p => !p.var ? ['yok', 'bağlı değil'] : ['in', p.id === S.kur ? 'kurucu' : 'geldi']);
+const odam = () => odaKutu(p => p.ok ? ['in', 'hazır'] : ['yok', p.var ? 'yazıyor…' : 'bağlı değil']) + `<p style="text-align:center">${S.p.filter(p => p.ok).length} / ${S.p.length} kişi yalanını yazdı</p>`;
 const odada = () => S.f === 'yaz' && S.p.some(p => p.id === ben.id && p.ok);
 function yazma() {
   if (odada()) return soru() + cubuk + odam();
@@ -291,7 +297,7 @@ function ciz() {
   const c = $('cevap'); if (c) taslak = c.value; else if (uyari) taslak = '';
   const eski = ['ozs', 'ozc'].map(x => $(x) && $(x).value);
   if (set($('main'), { lobi, yaz: yazma, oy: oylamaEk, sonuc, son }[S.f]())) { const y = $('cevap'); if (y) { y.value = taslak; if (oc === 'cevap') y.focus(); } ['ozs', 'ozc'].forEach((x, i) => { if ($(x) && eski[i]) $(x).value = eski[i]; if (oc === x && $(x)) $(x).focus(); }); }
-  set($('strip'), S.f === 'sonuc' || S.f === 'son' || odada() ? '' : S.p.map(p => `<div class="p ${p.ok ? 'done' : ''} ${p.var ? '' : 'off'}">${yuz(p.av)}${p.ok ? '<span class="tik" aria-label="hazır">✓</span>' : ''}<span class="n">${esc(p.ad)}</span>${S.f === 'lobi' ? '' : `<em>${p.puan}</em>`}${kurucu() && p.id !== ben.id && S.f === 'lobi' ? `<button data-a="at" data-v="${esc(p.id)}" aria-label="${esc(p.ad)} oyuncusunu çıkar"></button>` : ''}</div>`).join(''));
+  set($('strip'), S.f === 'sonuc' || S.f === 'son' || odada() || S.f === 'lobi' && (!kurucu() || odaAcik) ? '' : S.p.map(p => `<div class="p ${p.ok ? 'done' : ''} ${p.var ? '' : 'off'}">${yuz(p.av)}${p.ok ? '<span class="tik" aria-label="hazır">✓</span>' : ''}<span class="n">${esc(p.ad)}</span>${S.f === 'lobi' ? '' : `<em>${p.puan}</em>`}${kurucu() && p.id !== ben.id && S.f === 'lobi' ? `<button data-a="at" data-v="${esc(p.id)}" aria-label="${esc(p.ad)} oyuncusunu çıkar"></button>` : ''}</div>`).join(''));
   sayac();
 }
 function sayac() {
@@ -305,6 +311,7 @@ function sayac() {
 const hata = t => { const e = $('hata'); e.textContent = t; e.hidden = false; e.scrollIntoView({ block: 'nearest' }); };
 const EYLEM = {
   av(v) { ben.av = v; yaz('ben', ben); giris(); },
+  gor(v) { odaAcik = v === 'oda'; ciz(); },
   mod(v) { mod = v; giris(); if (v !== 'kur') $('kod').focus(); },
   kur() {
     if (!adAl()) return;
