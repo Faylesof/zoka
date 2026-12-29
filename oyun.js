@@ -202,8 +202,8 @@ const KAT = { 'Tuhaf ama gerçek': ['🤯', '#f0592b', '#b8330d'], 'Hayvanlar': 
 const yuz = av => `<span class="a">${av}</span>`;
 const kisiAv = id => { const p = S.p.find(x => x.id === id); return p ? yuz(p.av) : ''; };
 const X = '<button class="x" data-a="cik" aria-label="Çık">' + IK.x + '</button>';
-let mod = 'kur', soz = '';
-const SOZ = { biz: ['Biz kimmiyiz', 'bizde birileriyiz'], nasil: ['Nasıl oynanır', 'şuna da tıklamazsın ya'] };
+let mod = 'kur';
+const SOZ = { biz: ['Biz kimmiyiz', 'bizde birileriyiz'], nasil: ['Nasıl oynanır', 'şuna da tıklama be kardeşim'] };
 const ad = id => { const p = S.p.find(x => x.id === id); return p ? esc(p.ad) : 'ayrılan oyuncu'; };
 const baglanti = () => location.origin + location.pathname + '#' + kod;
 let davetKodu = '';
@@ -222,8 +222,7 @@ function giris() {
   ${davetKodu ? `<div class="rib">Oyun ${davetKodu}</div><button class="b" data-a="katil">${devam ? 'Oyununa geri dön' : 'Oyuna katıl'}</button><button class="link" data-a="kur">Yeni oyun kur</button>`
   : `<div class="rib">Modunu seç</div><div class="mod">${m('katil', 'm1', 'Oyuna katıl')}${m('kur', 'm2', 'Oyun kur')}</div>${mod === 'kur' ? '' : kodKutu}<button class="b" data-a="${mod}">${{ kur: 'Oyun oluştur', katil: 'Katıl' }[mod]}</button>`}
   <p id="hata" class="warn" role="alert" hidden></p>
-  <div class="iki">${Object.entries(SOZ).map(([k, [t]]) => `<button class="g" data-a="soz" data-v="${k}" aria-pressed="${soz === k}">${t}</button>`).join('')}</div>
-  <p class="soz" role="status">${soz ? SOZ[soz][1] : ''}</p>
+  <div class="iki">${Object.entries(SOZ).map(([k, [t]]) => `<button class="g" data-a="soz" data-v="${k}">${t}</button>`).join('')}</div>
   <p class="imza">EşrefKek Studios</p>`);
   $('ad').value = ad; if ($('kod')) $('kod').value = kd;
 }
@@ -319,7 +318,8 @@ function sayac() {
 const hata = t => { const e = $('hata'); e.textContent = t; e.hidden = false; e.scrollIntoView({ block: 'nearest' }); };
 const EYLEM = {
   av(v) { ben.av = v; yaz('ben', ben); giris(); },
-  soz(v) { soz = soz === v ? '' : v; giris(); const e = document.querySelector('.soz'); if (soz) e.scrollIntoView({ block: 'nearest' }); },
+  soz(v) { $('popyazi').textContent = SOZ[v][1]; $('pop').showModal(); },
+  popkapat() { $('pop').close(); },
   gor(v) { odaAcik = v === 'oda'; ciz(); },
   mod(v) { mod = v; giris(); if (v !== 'kur') $('kod').focus(); },
   kur() {
@@ -342,6 +342,7 @@ const EYLEM = {
 const adAl = () => { const a = $('ad').value.trim(); if (!a) { $('ad').focus(); hata('Önce adını yaz.'); return ''; } ben.ad = a; yaz('ben', ben); return a; };
 const kodAl = () => { const k = davetKodu || $('kod').value.trim().toLocaleUpperCase('tr').replace(/İ/g, 'I'); if (/^[A-Z]{5}$/.test(k)) return k; hata('Oyun kodu 5 harflidir.'); return ''; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) EYLEM[b.dataset.a](b.dataset.v); });
+$('pop').addEventListener('click', e => { if (e.target === $('pop')) $('pop').close(); });
 document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'ozf') { const bos = ['ozs', 'ozc'].find(x => !sade($(x).value)); if (bos) return $(bos).focus(); acikOzel = true; ozelEkle(); yay(); return $('ozs').focus(); }
