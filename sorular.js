@@ -9,7 +9,7 @@ Balonlu naylon ilk olarak ne olsun diye icat edildi?|Duvar kâğıdı|Yatak ört
 Play-Doh oyun hamuru, oyuncak olmadan önce ne için kullanılıyordu?|Duvar kâğıdı temizlemek/duvar kağıdı temizleyicisi/duvar temizliği|Diş ölçüsü almak|Pencere yalıtmak|Heykel onarmak
 Lamborghini spor otomobilden önce ne üretiyordu?|Traktör|Buzdolabı|Motosiklet|Asansör
 WD-40'ın adındaki 40 neyi anlatır?|40. deneme/kırkıncı deneme/deneme sayısı|40 derecede çalışmasını|İçindeki 40 maddeyi|Mucidinin yaşını
-Google'ın ilk adı neydi?|BackRub|WebCrab|FindIt|PageOne
+Google'ın ilk adı neydi?|BackRub|WebCrab|Findİt|PageOne
 Bluetooth adını kimden alır?|Bir Danimarka kralından/Danimarka kralı/kral/Harald Bluetooth|Bir diş hekiminden|Bir balina türünden|Mucidinin köpeğinden
 Barbie bebeğin soyadı nedir?|Roberts|Miller|Mattel|Anderson
 Dünyada marketlerden en çok çalınan yiyecek olarak bilinen ürün nedir?|Peynir|Çikolata|Ton balığı|Sakız
@@ -676,35 +676,35 @@ Halifeliğin kaldırılması hangi yılda oldu?|1924|1914|1929|1928
 Amerikan İç Savaşı'nın başlaması hangi yılda oldu?|1861|1934|1538|1683
 Hindistan'ın bağımsızlığı hangi yılda oldu?|1947|1861|1402|1920
 Büyük Buhran'ı başlatan borsa çöküşü hangi yılda oldu?|1929|1914|1514|1396
-Mısır'ın Osmanlı topraklarına katılması hangi padişah döneminde oldu?|Yavuz Sultan Selim|II. Selim|III. Ahmed|Kanuni Sultan Süleyman
-Rodos'un fethi hangi padişah döneminde oldu?|Kanuni Sultan Süleyman|II. Mahmud|Orhan Gazi|IV. Mehmed
-Kıbrıs'ın fethi hangi padişah döneminde oldu?|II. Selim|II. Mahmud|Yıldırım Bayezid|Abdülmecid
-Sultanahmet Camii'nin yapımı hangi padişah döneminde oldu?|I. Ahmed|IV. Mehmed|II. Selim|Kanuni Sultan Süleyman
-Topkapı Sarayı'nın yapımına başlanması hangi padişah döneminde oldu?|Fatih Sultan Mehmed|IV. Murad|II. Abdülhamid|Yavuz Sultan Selim
-Dolmabahçe Sarayı'nın yapımı hangi padişah döneminde oldu?|Abdülmecid|Kanuni Sultan Süleyman|Fatih Sultan Mehmed|II. Mahmud
-Nizam-ı Cedid'in kurulması hangi padişah döneminde oldu?|III. Selim|Kanuni Sultan Süleyman|II. Abdülhamid|I. Murad
-Bursa'nın fethi hangi padişah döneminde oldu?|Orhan Gazi|II. Selim|IV. Mehmed|I. Ahmed
-Edirne'nin alınması hangi padişah döneminde oldu?|I. Murad|II. Mahmud|II. Abdülhamid|II. Selim
-Anadolu Hisarı'nın yapımı hangi padişah döneminde oldu?|Yıldırım Bayezid|I. Murad|II. Mahmud|Fatih Sultan Mehmed
-Bağdat'ın 1638'de geri alınması hangi padişah döneminde oldu?|IV. Murad|Yıldırım Bayezid|I. Ahmed|II. Abdülhamid
-Hicaz Demiryolu'nun yapımı hangi padişah döneminde oldu?|II. Abdülhamid|Abdülmecid|I. Ahmed|Kanuni Sultan Süleyman
-Lale Devri hangi padişah döneminde oldu?|III. Ahmed|IV. Mehmed|III. Selim|Kanuni Sultan Süleyman
-Takvim-i Vekayi'nin çıkması hangi padişah döneminde oldu?|II. Mahmud|Yavuz Sultan Selim|Fatih Sultan Mehmed|IV. Mehmed
-Girit'in alınmasının tamamlanması hangi padişah döneminde oldu?|IV. Mehmed|Fatih Sultan Mehmed|II. Abdülhamid|Yıldırım Bayezid
-Demir Leydi kimin lakabıdır ya da unvanıdır?|Margaret Thatcher|III. Vlad|Otto von Bismarck|Hızır Reis
-Güneş Kral kimin lakabıdır ya da unvanıdır?|XIV. Louis|I. Richard|Erwin Rommel|Margaret Thatcher
-Aslan Yürekli kimin lakabıdır ya da unvanıdır?|I. Richard|Otto von Bismarck|Jeanne d'Arc|Gandhi
-Korkunç İvan kimin lakabıdır ya da unvanıdır?|IV. İvan|Margaret Thatcher|Manfred von Richthofen|Gandhi
-Demir Şansölye kimin lakabıdır ya da unvanıdır?|Otto von Bismarck|III. Vlad|Manfred von Richthofen|Gandhi
-Çöl Tilkisi kimin lakabıdır ya da unvanıdır?|Erwin Rommel|Jeanne d'Arc|I. Richard|T. E. Lawrence
-Orléans Bakiresi kimin lakabıdır ya da unvanıdır?|Jeanne d'Arc|XIV. Louis|I. Elizabeth|Erwin Rommel
+Mısır'ın Osmanlı topraklarına katılması hangi padişah döneminde oldu?|Yavuz Sultan Selim|İİ. Selim|İİİ. Ahmed|Kanuni Sultan Süleyman
+Rodos'un fethi hangi padişah döneminde oldu?|Kanuni Sultan Süleyman|İİ. Mahmud|Orhan Gazi|İV. Mehmed
+Kıbrıs'ın fethi hangi padişah döneminde oldu?|İİ. Selim|İİ. Mahmud|Yıldırım Bayezid|Abdülmecid
+Sultanahmet Camii'nin yapımı hangi padişah döneminde oldu?|İ. Ahmed|İV. Mehmed|İİ. Selim|Kanuni Sultan Süleyman
+Topkapı Sarayı'nın yapımına başlanması hangi padişah döneminde oldu?|Fatih Sultan Mehmed|İV. Murad|İİ. Abdülhamid|Yavuz Sultan Selim
+Dolmabahçe Sarayı'nın yapımı hangi padişah döneminde oldu?|Abdülmecid|Kanuni Sultan Süleyman|Fatih Sultan Mehmed|İİ. Mahmud
+Nizam-ı Cedid'in kurulması hangi padişah döneminde oldu?|İİİ. Selim|Kanuni Sultan Süleyman|İİ. Abdülhamid|İ. Murad
+Bursa'nın fethi hangi padişah döneminde oldu?|Orhan Gazi|İİ. Selim|İV. Mehmed|İ. Ahmed
+Edirne'nin alınması hangi padişah döneminde oldu?|İ. Murad|İİ. Mahmud|İİ. Abdülhamid|İİ. Selim
+Anadolu Hisarı'nın yapımı hangi padişah döneminde oldu?|Yıldırım Bayezid|İ. Murad|İİ. Mahmud|Fatih Sultan Mehmed
+Bağdat'ın 1638'de geri alınması hangi padişah döneminde oldu?|İV. Murad|Yıldırım Bayezid|İ. Ahmed|İİ. Abdülhamid
+Hicaz Demiryolu'nun yapımı hangi padişah döneminde oldu?|İİ. Abdülhamid|Abdülmecid|İ. Ahmed|Kanuni Sultan Süleyman
+Lale Devri hangi padişah döneminde oldu?|İİİ. Ahmed|İV. Mehmed|İİİ. Selim|Kanuni Sultan Süleyman
+Takvim-i Vekayi'nin çıkması hangi padişah döneminde oldu?|İİ. Mahmud|Yavuz Sultan Selim|Fatih Sultan Mehmed|İV. Mehmed
+Girit'in alınmasının tamamlanması hangi padişah döneminde oldu?|İV. Mehmed|Fatih Sultan Mehmed|İİ. Abdülhamid|Yıldırım Bayezid
+Demir Leydi kimin lakabıdır ya da unvanıdır?|Margaret Thatcher|İİİ. Vlad|Otto von Bismarck|Hızır Reis
+Güneş Kral kimin lakabıdır ya da unvanıdır?|XİV. Louis|İ. Richard|Erwin Rommel|Margaret Thatcher
+Aslan Yürekli kimin lakabıdır ya da unvanıdır?|İ. Richard|Otto von Bismarck|Jeanne d'Arc|Gandhi
+Korkunç İvan kimin lakabıdır ya da unvanıdır?|İV. İvan|Margaret Thatcher|Manfred von Richthofen|Gandhi
+Demir Şansölye kimin lakabıdır ya da unvanıdır?|Otto von Bismarck|İİİ. Vlad|Manfred von Richthofen|Gandhi
+Çöl Tilkisi kimin lakabıdır ya da unvanıdır?|Erwin Rommel|Jeanne d'Arc|İ. Richard|T. E. Lawrence
+Orléans Bakiresi kimin lakabıdır ya da unvanıdır?|Jeanne d'Arc|XİV. Louis|İ. Elizabeth|Erwin Rommel
 Kızıl Baron kimin lakabıdır ya da unvanıdır?|Manfred von Richthofen|Hızır Reis|Erwin Rommel|Margaret Thatcher
-Bakire Kraliçe kimin lakabıdır ya da unvanıdır?|I. Elizabeth|Hasan Paşa|Margaret Thatcher|III. Vlad
-Kazıklı Voyvoda kimin lakabıdır ya da unvanıdır?|III. Vlad|Margaret Thatcher|Gandhi|XIV. Louis
-Barbaros kimin lakabıdır ya da unvanıdır?|Hızır Reis|Jeanne d'Arc|Erwin Rommel|I. Richard
+Bakire Kraliçe kimin lakabıdır ya da unvanıdır?|İ. Elizabeth|Hasan Paşa|Margaret Thatcher|İİİ. Vlad
+Kazıklı Voyvoda kimin lakabıdır ya da unvanıdır?|İİİ. Vlad|Margaret Thatcher|Gandhi|XİV. Louis
+Barbaros kimin lakabıdır ya da unvanıdır?|Hızır Reis|Jeanne d'Arc|Erwin Rommel|İ. Richard
 Tiryaki kimin lakabıdır ya da unvanıdır?|Hasan Paşa|Hızır Reis|Otto von Bismarck|Margaret Thatcher
 Mahatma kimin lakabıdır ya da unvanıdır?|Gandhi|Otto von Bismarck|Jeanne d'Arc|Margaret Thatcher
-Arabistanlı kimin lakabıdır ya da unvanıdır?|T. E. Lawrence|Hasan Paşa|III. Vlad|XIV. Louis
+Arabistanlı kimin lakabıdır ya da unvanıdır?|T. E. Lawrence|Hasan Paşa|İİİ. Vlad|XİV. Louis
 Fidel Castro hangi ülkenin lideriydi?|Küba|Kamboçya|Irak|Etiyopya
 Nelson Mandela hangi ülkenin lideriydi?|Güney Afrika|İspanya|Polonya|Arnavutluk
 Josip Broz Tito hangi ülkenin lideriydi?|Yugoslavya|Venezuela|Uganda|Kamboçya
@@ -739,20 +739,20 @@ Haydar Aliyev hangi ülkenin lideriydi?|Azerbaycan|Portekiz|Etiyopya|Almanya
 Aliya İzzetbegoviç hangi ülkenin lideriydi?|Bosna-Hersek|Pakistan|İtalya|Uganda
 Osmanlı devletinin ya da hanedanının kurucusu kimdir?|Osman Gazi|Şah İsmail|Cengiz Han|Nadir Şah
 Büyük Selçuklu devletinin ya da hanedanının kurucusu kimdir?|Tuğrul Bey|Bilge Kül Kadir Han|Alp Tegin|Selahaddin Eyyubi
-Türkiye Selçuklu devletinin ya da hanedanının kurucusu kimdir?|Kutalmışoğlu Süleyman Şah|Cengiz Han|Bilge Kül Kadir Han|II. Kiros
+Türkiye Selçuklu devletinin ya da hanedanının kurucusu kimdir?|Kutalmışoğlu Süleyman Şah|Cengiz Han|Bilge Kül Kadir Han|İİ. Kiros
 Moğol İmparatorluğu devletinin ya da hanedanının kurucusu kimdir?|Cengiz Han|Babür Şah|Alp Tegin|Nadir Şah
-Babür İmparatorluğu devletinin ya da hanedanının kurucusu kimdir?|Babür Şah|İlteriş Kutluk Kağan|II. Kiros|Şah İsmail
+Babür İmparatorluğu devletinin ya da hanedanının kurucusu kimdir?|Babür Şah|İlteriş Kutluk Kağan|İİ. Kiros|Şah İsmail
 Safevi devletinin ya da hanedanının kurucusu kimdir?|Şah İsmail|Tuğrul Bey|İlteriş Kutluk Kağan|Babür Şah
-Eyyubi devletinin ya da hanedanının kurucusu kimdir?|Selahaddin Eyyubi|II. Kiros|Babür Şah|Tolunoğlu Ahmed
+Eyyubi devletinin ya da hanedanının kurucusu kimdir?|Selahaddin Eyyubi|İİ. Kiros|Babür Şah|Tolunoğlu Ahmed
 Karahanlı devletinin ya da hanedanının kurucusu kimdir?|Bilge Kül Kadir Han|Abdülaziz bin Suud|Şah İsmail|Bumin Kağan
 Göktürk devletinin ya da hanedanının kurucusu kimdir?|Bumin Kağan|Alp Tegin|İlteriş Kutluk Kağan|Kutalmışoğlu Süleyman Şah
 İkinci Göktürk devletinin ya da hanedanının kurucusu kimdir?|İlteriş Kutluk Kağan|Nadir Şah|Cengiz Han|Tolunoğlu Ahmed
 Gazneli devletinin ya da hanedanının kurucusu kimdir?|Alp Tegin|Abdülaziz bin Suud|Şah İsmail|Chandragupta
 Tolunoğulları devletinin ya da hanedanının kurucusu kimdir?|Tolunoğlu Ahmed|Chandragupta|Cengiz Han|Bumin Kağan
-Pers Ahameniş İmparatorluğu devletinin ya da hanedanının kurucusu kimdir?|II. Kiros|Şah İsmail|Sargon|Osman Gazi
+Pers Ahameniş İmparatorluğu devletinin ya da hanedanının kurucusu kimdir?|İİ. Kiros|Şah İsmail|Sargon|Osman Gazi
 Akad devletinin ya da hanedanının kurucusu kimdir?|Sargon|İlteriş Kutluk Kağan|Tolunoğlu Ahmed|Cengiz Han
 Maurya İmparatorluğu devletinin ya da hanedanının kurucusu kimdir?|Chandragupta|Abdülaziz bin Suud|Osman Gazi|İlteriş Kutluk Kağan
-Afşar hanedanı devletinin ya da hanedanının kurucusu kimdir?|Nadir Şah|Selahaddin Eyyubi|Abdülaziz bin Suud|II. Kiros
+Afşar hanedanı devletinin ya da hanedanının kurucusu kimdir?|Nadir Şah|Selahaddin Eyyubi|Abdülaziz bin Suud|İİ. Kiros
 Suudi Arabistan Krallığı devletinin ya da hanedanının kurucusu kimdir?|Abdülaziz bin Suud|Sargon|Bumin Kağan|Osman Gazi
 Çivi yazısı hangi uygarlığın eseridir ya da geleneğidir?|Sümerler|Hititler|Mayalar|Eski Mısırlılar
 Hiyeroglif hangi uygarlığın eseridir ya da geleneğidir?|Eski Mısırlılar|Göktürkler|Frigler|Fenikeliler
@@ -1214,14 +1214,14 @@ Bit neyin ölçü birimidir?|bilginin|mercek gücünün|sıcaklığın|manyetik 
 "Nitröz oksit" halk arasında nasıl bilinir?|gülme gazı|uzağı görememe|saç dökülmesi|yüksek tansiyon
 "Kalsiyum karbonatlı yumuşak kayaç" halk arasında nasıl bilinir?|tebeşir|morluk|sofra tuzu|suçiçeği
 Görelilik kuramı hangi bilim insanıyla özdeşleşmiştir?|Albert Einstein|Edward Jenner|Alexander Fleming|Aziz Sancar
-Evrim kuramı hangi bilim insanıyla özdeşleşmiştir?|Charles Darwin|Arşimet|Erwin Schrödinger|Isaac Newton
+Evrim kuramı hangi bilim insanıyla özdeşleşmiştir?|Charles Darwin|Arşimet|Erwin Schrödinger|İsaac Newton
 Penisilin hangi bilim insanıyla özdeşleşmiştir?|Alexander Fleming|Galileo Galilei|Albert Einstein|Werner Heisenberg
 Radyum hangi bilim insanıyla özdeşleşmiştir?|Marie Curie|Arşimet|Jonas Salk|Albert Einstein
 Kuduz aşısı hangi bilim insanıyla özdeşleşmiştir?|Louis Pasteur|Johannes Kepler|Galileo Galilei|Werner Heisenberg
-Bezelye deneyleri ve kalıtım hangi bilim insanıyla özdeşleşmiştir?|Gregor Mendel|Erwin Schrödinger|Edward Jenner|Isaac Newton
-Periyodik tablo hangi bilim insanıyla özdeşleşmiştir?|Dmitri Mendeleyev|Ignaz Semmelweis|Louis Pasteur|Johannes Kepler
+Bezelye deneyleri ve kalıtım hangi bilim insanıyla özdeşleşmiştir?|Gregor Mendel|Erwin Schrödinger|Edward Jenner|İsaac Newton
+Periyodik tablo hangi bilim insanıyla özdeşleşmiştir?|Dmitri Mendeleyev|İgnaz Semmelweis|Louis Pasteur|Johannes Kepler
 Suyun kaldırma kuvveti hangi bilim insanıyla özdeşleşmiştir?|Arşimet|Marie Curie|Alexander Fleming|İvan Pavlov
-Kütle çekim yasası hangi bilim insanıyla özdeşleşmiştir?|Isaac Newton|Karl Landsteiner|Aziz Sancar|Edward Jenner
+Kütle çekim yasası hangi bilim insanıyla özdeşleşmiştir?|İsaac Newton|Karl Landsteiner|Aziz Sancar|Edward Jenner
 Çiçek aşısı hangi bilim insanıyla özdeşleşmiştir?|Edward Jenner|Erwin Schrödinger|Alfred Wegener|Stephen Hawking
 X ışınları hangi bilim insanıyla özdeşleşmiştir?|Wilhelm Röntgen|Arşimet|Stephen Hawking|Johannes Kepler
 Belirsizlik ilkesi hangi bilim insanıyla özdeşleşmiştir?|Werner Heisenberg|Erwin Schrödinger|Gregor Mendel|Arşimet
@@ -1233,7 +1233,7 @@ Kıtaların kayması kuramı hangi bilim insanıyla özdeşleşmiştir?|Alfred W
 Kan gruplarının keşfi hangi bilim insanıyla özdeşleşmiştir?|Karl Landsteiner|Johannes Kepler|Marie Curie|Erwin Schrödinger
 Zamanın Kısa Tarihi hangi bilim insanıyla özdeşleşmiştir?|Stephen Hawking|Edward Jenner|Karl Landsteiner|Dmitri Mendeleyev
 Gezegen hareketleri yasaları hangi bilim insanıyla özdeşleşmiştir?|Johannes Kepler|Wilhelm Röntgen|Galileo Galilei|Edward Jenner
-El yıkamanın önemini savunması hangi bilim insanıyla özdeşleşmiştir?|Ignaz Semmelweis|Marie Curie|Wilhelm Röntgen|Albert Einstein
+El yıkamanın önemini savunması hangi bilim insanıyla özdeşleşmiştir?|İgnaz Semmelweis|Marie Curie|Wilhelm Röntgen|Albert Einstein
 DNA onarımı ile Nobel hangi bilim insanıyla özdeşleşmiştir?|Aziz Sancar|Karl Landsteiner|Erwin Schrödinger|Dmitri Mendeleyev
 Güneş sisteminde en büyük gezegen hangisidir?|Jüpiter|Venüs|Merkür|Plüton
 Güneş sisteminde en küçük gezegen hangisidir?|Merkür|Venüs|Jüpiter|Mars
@@ -1475,7 +1475,7 @@ Raptor seslerinin bir kısmı için Jurassic Park ekibi hangi hayvanların çift
 "Gladyatör" filminin yönetmeni kimdir?|Ridley Scott|Zeki Ökten|Nuri Bilge Ceylan|Jean-Luc Godard
 "Avatar" filminin yönetmeni kimdir?|James Cameron|David Fincher|Ertem Eğilmez|Ang Lee
 "Forrest Gump" filminin yönetmeni kimdir?|Robert Zemeckis|Jordan Peele|Christopher Nolan|Yavuz Turgul
-"Yeşil Yol" filminin yönetmeni kimdir?|Frank Darabont|Zeki Demirkubuz|Alejandro González Iñárritu|Luc Besson
+"Yeşil Yol" filminin yönetmeni kimdir?|Frank Darabont|Zeki Demirkubuz|Alejandro González İñárritu|Luc Besson
 "Yüzüklerin Efendisi" filminin yönetmeni kimdir?|Peter Jackson|Orson Welles|Steven Spielberg|Ömer Faruk Sorak
 "Yıldız Savaşları (1977)" filminin yönetmeni kimdir?|George Lucas|Christopher Nolan|Jean-Pierre Jeunet|Ferzan Özpetek
 "Kuşlar" filminin yönetmeni kimdir?|Alfred Hitchcock|Yavuz Turgul|Fritz Lang|Zeki Ökten
@@ -1490,18 +1490,18 @@ Raptor seslerinin bir kısmı için Jurassic Park ekibi hangi hayvanların çift
 "Aşıklar Şehri (La La Land)" filminin yönetmeni kimdir?|Damien Chazelle|Derviş Zaim|Kartal Tibet|Orson Welles
 "Büyük Budapeşte Oteli" filminin yönetmeni kimdir?|Wes Anderson|François Truffaut|Michael Curtiz|Ertem Eğilmez
 "Makas Eller" filminin yönetmeni kimdir?|Tim Burton|Park Chan-wook|George Lucas|Yılmaz Erdoğan
-"Piyanist (2002)" filminin yönetmeni kimdir?|Roman Polanski|Giuseppe Tornatore|Abbas Kiyarüstemi|Alejandro González Iñárritu
+"Piyanist (2002)" filminin yönetmeni kimdir?|Roman Polanski|Giuseppe Tornatore|Abbas Kiyarüstemi|Alejandro González İñárritu
 "Hayat Güzeldir" filminin yönetmeni kimdir?|Roberto Benigni|Zeki Demirkubuz|Semih Kaplanoğlu|Clint Eastwood
 "Cennet Sineması" filminin yönetmeni kimdir?|Giuseppe Tornatore|Kartal Tibet|Francis Ford Coppola|Bong Joon-ho
 "Tatlı Hayat" filminin yönetmeni kimdir?|Federico Fellini|Wong Kar-wai|James Cameron|Mel Gibson
-"Yedinci Mühür" filminin yönetmeni kimdir?|Ingmar Bergman|Damien Chazelle|Roman Polanski|Charlie Chaplin
+"Yedinci Mühür" filminin yönetmeni kimdir?|İngmar Bergman|Damien Chazelle|Roman Polanski|Charlie Chaplin
 "Stalker" filminin yönetmeni kimdir?|Andrey Tarkovski|Ridley Scott|François Truffaut|Frank Darabont
 "İyi, Kötü ve Çirkin" filminin yönetmeni kimdir?|Sergio Leone|Michael Curtiz|Jean-Luc Godard|Clint Eastwood
 "Annie Hall" filminin yönetmeni kimdir?|Woody Allen|Robert Zemeckis|Roberto Benigni|Quentin Tarantino
 "Oldboy (2003)" filminin yönetmeni kimdir?|Park Chan-wook|Giuseppe Tornatore|Fatih Akın|Nuri Bilge Ceylan
 "Pan'ın Labirenti" filminin yönetmeni kimdir?|Guillermo del Toro|Alfred Hitchcock|Charlie Chaplin|Ertem Eğilmez
 "Yerçekimi" filminin yönetmeni kimdir?|Alfonso Cuarón|Woody Allen|Guillermo del Toro|Jean-Luc Godard
-"Diriliş (The Revenant)" filminin yönetmeni kimdir?|Alejandro González Iñárritu|Greta Gerwig|Jordan Peele|Orson Welles
+"Diriliş (The Revenant)" filminin yönetmeni kimdir?|Alejandro González İñárritu|Greta Gerwig|Jordan Peele|Orson Welles
 "Milyonluk Bebek" filminin yönetmeni kimdir?|Clint Eastwood|Denis Villeneuve|Jean-Pierre Jeunet|Kartal Tibet
 "Cesur Yürek" filminin yönetmeni kimdir?|Mel Gibson|Vittorio De Sica|Fritz Lang|Woody Allen
 "Metropolis (1927)" filminin yönetmeni kimdir?|Fritz Lang|Orson Welles|Jordan Peele|Stanley Kubrick
@@ -1527,7 +1527,7 @@ Raptor seslerinin bir kısmı için Jurassic Park ekibi hangi hayvanların çift
 "Yol" filminin yönetmeni kimdir?|Şerif Gören|Alfred Hitchcock|Damien Chazelle|Lütfi Akad
 "Hababam Sınıfı (1975)" filminin yönetmeni kimdir?|Ertem Eğilmez|Andrey Tarkovski|Darren Aronofsky|Nuri Bilge Ceylan
 "Kelebeğin Rüyası" filminin yönetmeni kimdir?|Yılmaz Erdoğan|Darren Aronofsky|Roberto Benigni|Michael Curtiz
-"G.O.R.A." filminin yönetmeni kimdir?|Ömer Faruk Sorak|Alejandro González Iñárritu|Sergio Leone|Ridley Scott
+"G.O.R.A." filminin yönetmeni kimdir?|Ömer Faruk Sorak|Alejandro González İñárritu|Sergio Leone|Ridley Scott
 "Bal" filminin yönetmeni kimdir?|Semih Kaplanoğlu|Fritz Lang|Martin Scorsese|Alfred Hitchcock
 "Duvara Karşı" filminin yönetmeni kimdir?|Fatih Akın|Vittorio De Sica|Jean-Pierre Jeunet|Francis Ford Coppola
 "Ayla" filminin yönetmeni kimdir?|Can Ulkay|Ertem Eğilmez|Çağan Irmak|Yavuz Turgul
@@ -1542,21 +1542,21 @@ Raptor seslerinin bir kısmı için Jurassic Park ekibi hangi hayvanların çift
 Filmde ya da dizide Jack Sparrow karakterini kim canlandırdı?|Johnny Depp|Jennifer Aniston|Kate Winslet|Selçuk Yöntem
 Filmde ya da dizide Harry Potter karakterini kim canlandırdı?|Daniel Radcliffe|Elijah Wood|Engin Günaydın|Jim Parsons
 Filmde ya da dizide Hermione Granger karakterini kim canlandırdı?|Emma Watson|Bryan Cranston|Russell Crowe|Arnold Schwarzenegger
-Filmde ya da dizide Gandalf karakterini kim canlandırdı?|Ian McKellen|Leonardo DiCaprio|Cillian Murphy|Kristen Stewart
+Filmde ya da dizide Gandalf karakterini kim canlandırdı?|İan McKellen|Leonardo DiCaprio|Cillian Murphy|Kristen Stewart
 Filmde ya da dizide Frodo Baggins karakterini kim canlandırdı?|Elijah Wood|Erdal Beşikçioğlu|Judy Garland|Robert Pattinson
 Filmde ya da dizide Aragorn karakterini kim canlandırdı?|Viggo Mortensen|Sylvester Stallone|Carrie Fisher|Selçuk Yöntem
 Filmde ya da dizide Legolas karakterini kim canlandırdı?|Orlando Bloom|Andy Serkis|Jennifer Aniston|Arnold Schwarzenegger
 Filmde ya da dizide Gollum karakterini kim canlandırdı?|Andy Serkis|Margot Robbie|Gal Gadot|Jim Carrey
 Filmde ya da dizide Iron Man karakterini kim canlandırdı?|Robert Downey Jr.|Leonardo DiCaprio|Keanu Reeves|Elijah Wood
 Filmde ya da dizide Thor karakterini kim canlandırdı?|Chris Hemsworth|Selçuk Yöntem|Jim Carrey|Leonardo DiCaprio
-Filmde ya da dizide Kaptan Amerika karakterini kim canlandırdı?|Chris Evans|Ian McKellen|Ryan Reynolds|Chris Hemsworth
+Filmde ya da dizide Kaptan Amerika karakterini kim canlandırdı?|Chris Evans|İan McKellen|Ryan Reynolds|Chris Hemsworth
 Filmde ya da dizide Kara Dul karakterini kim canlandırdı?|Scarlett Johansson|Engin Günaydın|Mark Hamill|Heath Ledger
 Filmde ya da dizide Wolverine karakterini kim canlandırdı?|Hugh Jackman|Carrie-Anne Moss|Heath Ledger|Tom Cruise
 Filmde ya da dizide Neo (Matrix) karakterini kim canlandırdı?|Keanu Reeves|Elijah Wood|Jim Carrey|Leonardo DiCaprio
 Filmde ya da dizide Trinity (Matrix) karakterini kim canlandırdı?|Carrie-Anne Moss|Viggo Mortensen|Laurence Fishburne|Beren Saat
-Filmde ya da dizide Morpheus (Matrix) karakterini kim canlandırdı?|Laurence Fishburne|Ian McKellen|Joaquin Phoenix|Chris Hemsworth
+Filmde ya da dizide Morpheus (Matrix) karakterini kim canlandırdı?|Laurence Fishburne|İan McKellen|Joaquin Phoenix|Chris Hemsworth
 Filmde ya da dizide Forrest Gump karakterini kim canlandırdı?|Tom Hanks|Hugh Laurie|Adile Naşit|Leonardo DiCaprio
-Filmde ya da dizide Terminatör karakterini kim canlandırdı?|Arnold Schwarzenegger|Harrison Ford|Cillian Murphy|Ian McKellen
+Filmde ya da dizide Terminatör karakterini kim canlandırdı?|Arnold Schwarzenegger|Harrison Ford|Cillian Murphy|İan McKellen
 Filmde ya da dizide Rocky Balboa karakterini kim canlandırdı?|Sylvester Stallone|Robert Pattinson|Alan Rickman|Carrie Fisher
 Filmde ya da dizide Indiana Jones karakterini kim canlandırdı?|Harrison Ford|Cem Yılmaz|Joaquin Phoenix|Tom Cruise
 Filmde ya da dizide Prenses Leia karakterini kim canlandırdı?|Carrie Fisher|Carrie-Anne Moss|Elijah Wood|Alan Rickman
@@ -1857,7 +1857,7 @@ Maraton koşusunun uzunluğu yaklaşık kaç kilometredir?|42|40|35|50
 Olimpiyat bayrağında kaç halka vardır?|5|6|7|4
 Golfte par'ın bir altında bitirmeye "birdie" denir; iki altına ne denir?|eagle/kartal|falcon|hawk|swan
 Tenis maçında sıfır puana İngilizcede ne denir?|love|zero|nil|duck
-Dünya satranç şampiyonu bilgisayar Deep Blue'yu hangi şirket yaptı?|IBM|Microsoft|Apple|Intel
+Dünya satranç şampiyonu bilgisayar Deep Blue'yu hangi şirket yaptı?|İBM|Microsoft|Apple|İntel
 Fransa Bisiklet Turu'nda genel lider hangi renk mayo giyer?|sarı|yeşil|kırmızı|pembe
 İtalya Bisiklet Turu'nda genel lider hangi renk mayo giyer?|pembe|sarı|mavi|beyaz
 Judoda en yüksek yaygın ustalık kuşağının rengi hangisidir?|siyah|kahverengi|kırmızı-mavi|mor
@@ -2159,12 +2159,12 @@ Atomium hangi şehirdedir?|Brüksel|Paris|New York|Dubai
 Dans Eden Ev hangi şehirdedir?|Prag|Rio de Janeiro|Kuala Lumpur|Madrid
 Burç Halife hangi şehirdedir?|Dubai|Konya|Prag|Eskişehir
 Petronas Kuleleri hangi şehirdedir?|Kuala Lumpur|Eskişehir|Rio de Janeiro|Bilbao
-Selimiye Camii hangi mimarın ya da sanatçının eseridir?|Mimar Sinan|Jørn Utzon|I. M. Pei|Gian Lorenzo Bernini
+Selimiye Camii hangi mimarın ya da sanatçının eseridir?|Mimar Sinan|Jørn Utzon|İ. M. Pei|Gian Lorenzo Bernini
 Sultanahmet Camii hangi mimarın ya da sanatçının eseridir?|Sedefkâr Mehmed Ağa|Auguste Rodin|Tralleisli Anthemios ve Miletli İsidoros|Mehmet Aksoy
 Sagrada Família tasarımı hangi mimarın ya da sanatçının eseridir?|Antoni Gaudí|Jeff Koons|Banksy|Frédéric Auguste Bartholdi
-Guggenheim Bilbao hangi mimarın ya da sanatçının eseridir?|Frank Gehry|Sedefkâr Mehmed Ağa|I. M. Pei|Frank Lloyd Wright
-Louvre'un cam piramidi hangi mimarın ya da sanatçının eseridir?|I. M. Pei|Emin Onat ve Orhan Arda|Auguste Rodin|Zaha Hadid
-Sidney Opera Binası hangi mimarın ya da sanatçının eseridir?|Jørn Utzon|Filippo Brunelleschi|Auguste Rodin|I. M. Pei
+Guggenheim Bilbao hangi mimarın ya da sanatçının eseridir?|Frank Gehry|Sedefkâr Mehmed Ağa|İ. M. Pei|Frank Lloyd Wright
+Louvre'un cam piramidi hangi mimarın ya da sanatçının eseridir?|İ. M. Pei|Emin Onat ve Orhan Arda|Auguste Rodin|Zaha Hadid
+Sidney Opera Binası hangi mimarın ya da sanatçının eseridir?|Jørn Utzon|Filippo Brunelleschi|Auguste Rodin|İ. M. Pei
 Şelale Evi hangi mimarın ya da sanatçının eseridir?|Frank Lloyd Wright|Antoni Gaudí|Oscar Niemeyer|Louise Bourgeois
 Haydar Aliyev Merkezi hangi mimarın ya da sanatçının eseridir?|Zaha Hadid|İlhan Koman|Tralleisli Anthemios ve Miletli İsidoros|Mimar Sinan
 Villa Savoye hangi mimarın ya da sanatçının eseridir?|Le Corbusier|Tralleisli Anthemios ve Miletli İsidoros|Auguste Rodin|Sedefkâr Mehmed Ağa
@@ -2173,13 +2173,13 @@ Reichstag'ın cam kubbesi hangi mimarın ya da sanatçının eseridir?|Norman Fo
 Brasilia'daki Ulusal Kongre hangi mimarın ya da sanatçının eseridir?|Oscar Niemeyer|Gian Lorenzo Bernini|Tralleisli Anthemios ve Miletli İsidoros|Renzo Piano
 Anıtkabir hangi mimarın ya da sanatçının eseridir?|Emin Onat ve Orhan Arda|Oscar Niemeyer|Maurizio Cattelan|Renzo Piano
 Ayasofya hangi mimarın ya da sanatçının eseridir?|Tralleisli Anthemios ve Miletli İsidoros|Jeff Koons|Renzo Piano|Jørn Utzon
-Floransa Katedrali'nin kubbesi hangi mimarın ya da sanatçının eseridir?|Filippo Brunelleschi|I. M. Pei|Antoni Gaudí|Frank Lloyd Wright
+Floransa Katedrali'nin kubbesi hangi mimarın ya da sanatçının eseridir?|Filippo Brunelleschi|İ. M. Pei|Antoni Gaudí|Frank Lloyd Wright
 Aziz Petrus Meydanı hangi mimarın ya da sanatçının eseridir?|Gian Lorenzo Bernini|Frédéric Auguste Bartholdi|Frank Lloyd Wright|Emin Onat ve Orhan Arda
 Davut heykeli hangi mimarın ya da sanatçının eseridir?|Michelangelo|Louise Bourgeois|Jørn Utzon|Emin Onat ve Orhan Arda
 Düşünen Adam heykeli hangi mimarın ya da sanatçının eseridir?|Auguste Rodin|Jeff Koons|Emin Onat ve Orhan Arda|Maurizio Cattelan
 Örümcek heykeli Maman hangi mimarın ya da sanatçının eseridir?|Louise Bourgeois|Maurizio Cattelan|Frédéric Auguste Bartholdi|Marcel Duchamp
 Balonlu Köpek hangi mimarın ya da sanatçının eseridir?|Jeff Koons|Frank Lloyd Wright|Gürdal Duyar|Gian Lorenzo Bernini
-Çeşme adlı pisuvar hangi mimarın ya da sanatçının eseridir?|Marcel Duchamp|I. M. Pei|Frédéric Auguste Bartholdi|Norman Foster
+Çeşme adlı pisuvar hangi mimarın ya da sanatçının eseridir?|Marcel Duchamp|İ. M. Pei|Frédéric Auguste Bartholdi|Norman Foster
 Balonlu Kız duvar resmi hangi mimarın ya da sanatçının eseridir?|Banksy|Frank Lloyd Wright|Oscar Niemeyer|Mehmet Aksoy
 Chicago'daki Bulut Kapısı (Fasulye) hangi mimarın ya da sanatçının eseridir?|Anish Kapoor|Michelangelo|Mehmet Aksoy|Oscar Niemeyer
 İnsanlık Anıtı hangi mimarın ya da sanatçının eseridir?|Mehmet Aksoy|Zaha Hadid|Anish Kapoor|Gian Lorenzo Bernini
@@ -2267,18 +2267,18 @@ Jacques-Louis David hangi sanat akımının öncüsü ya da temsilcisidir?|yeni 
 Victor Vasarely hangi sanat akımının öncüsü ya da temsilcisidir?|op art|izlenimcilik|art nouveau|noktacılık
 Donald Judd hangi sanat akımının öncüsü ya da temsilcisidir?|minimalizm|pop art|romantizm|dadaizm
 "Hamlet" oyununun yazarı kimdir?|William Shakespeare|Haldun Taner|Şinasi|Goethe
-"Vişne Bahçesi" oyununun yazarı kimdir?|Anton Çehov|Eugène Ionesco|Bertolt Brecht|Sofokles
+"Vişne Bahçesi" oyununun yazarı kimdir?|Anton Çehov|Eugène İonesco|Bertolt Brecht|Sofokles
 "Godot'yu Beklerken" oyununun yazarı kimdir?|Samuel Beckett|George Bernard Shaw|Anton Çehov|Molière
-"Bir Bebek Evi" oyununun yazarı kimdir?|Henrik Ibsen|Arthur Miller|Sermet Çağan|Haldun Taner
+"Bir Bebek Evi" oyununun yazarı kimdir?|Henrik İbsen|Arthur Miller|Sermet Çağan|Haldun Taner
 "Cimri" oyununun yazarı kimdir?|Molière|Namık Kemal|Haldun Taner|Ekrem Reşit Rey
-"Kral Oidipus" oyununun yazarı kimdir?|Sofokles|Güngör Dilmen|Oscar Wilde|Henrik Ibsen
+"Kral Oidipus" oyununun yazarı kimdir?|Sofokles|Güngör Dilmen|Oscar Wilde|Henrik İbsen
 "Satıcının Ölümü" oyununun yazarı kimdir?|Arthur Miller|Nikolay Gogol|Federico García Lorca|William Shakespeare
 "Arzu Tramvayı" oyununun yazarı kimdir?|Tennessee Williams|Haldun Taner|Federico García Lorca|Bertolt Brecht
 "Keşanlı Ali Destanı" oyununun yazarı kimdir?|Haldun Taner|Ekrem Reşit Rey|Sermet Çağan|Aristofanes
 "Lüküs Hayat'ın sözleri" oyununun yazarı kimdir?|Ekrem Reşit Rey|Namık Kemal|Goethe|Anton Çehov
 "Cesaret Ana ve Çocukları" oyununun yazarı kimdir?|Bertolt Brecht|Ekrem Reşit Rey|William Shakespeare|Namık Kemal
-"Kel Şarkıcı" oyununun yazarı kimdir?|Eugène Ionesco|Tennessee Williams|Anton Çehov|Ekrem Reşit Rey
-"Pygmalion" oyununun yazarı kimdir?|George Bernard Shaw|Henrik Ibsen|Namık Kemal|Anton Çehov
+"Kel Şarkıcı" oyununun yazarı kimdir?|Eugène İonesco|Tennessee Williams|Anton Çehov|Ekrem Reşit Rey
+"Pygmalion" oyununun yazarı kimdir?|George Bernard Shaw|Henrik İbsen|Namık Kemal|Anton Çehov
 "Müfettiş" oyununun yazarı kimdir?|Nikolay Gogol|William Shakespeare|Namık Kemal|Arthur Miller
 "Kanlı Düğün" oyununun yazarı kimdir?|Federico García Lorca|George Bernard Shaw|Ekrem Reşit Rey|Aristofanes
 "Şair Evlenmesi" oyununun yazarı kimdir?|Şinasi|Oscar Wilde|Sofokles|Nikolay Gogol
@@ -2287,7 +2287,7 @@ Donald Judd hangi sanat akımının öncüsü ya da temsilcisidir?|minimalizm|po
 "Altı Şahıs Yazarını Arıyor" oyununun yazarı kimdir?|Luigi Pirandello|Sofokles|Güngör Dilmen|Şinasi
 "Kurbağalar (Antik Yunan komedyası)" oyununun yazarı kimdir?|Aristofanes|Ekrem Reşit Rey|Şinasi|Bertolt Brecht
 "Julie Hanım (Matmazel Julie)" oyununun yazarı kimdir?|August Strindberg|Luigi Pirandello|Federico García Lorca|Goethe
-"Ayak Bacak Fabrikası" oyununun yazarı kimdir?|Sermet Çağan|Henrik Ibsen|Ekrem Reşit Rey|Anton Çehov
+"Ayak Bacak Fabrikası" oyununun yazarı kimdir?|Sermet Çağan|Henrik İbsen|Ekrem Reşit Rey|Anton Çehov
 "Vatan yahut Silistre" oyununun yazarı kimdir?|Namık Kemal|Güngör Dilmen|Arthur Miller|Goethe
 "Midas'ın Kulakları" oyununun yazarı kimdir?|Güngör Dilmen|Anton Çehov|Sofokles|Molière`,
 "Müzik": `
@@ -2327,24 +2327,24 @@ Donald Judd hangi sanat akımının öncüsü ya da temsilcisidir?|minimalizm|po
 "Madama Butterfly" adlı sahne eserini kim besteledi?|Giacomo Puccini|Çaykovski|Claudio Monteverdi|Vincenzo Bellini
 "Sevil Berberi" adlı sahne eserini kim besteledi?|Gioachino Rossini|George Gershwin|Adolphe Adam|Aram Haçaturyan
 "Kuğu Gölü" adlı sahne eserini kim besteledi?|Çaykovski|Ahmed Adnan Saygun|Modest Musorgski|Charles Gounod
-"Fidelio" adlı sahne eserini kim besteledi?|Beethoven|Aram Haçaturyan|Mozart|Johann Strauss II
+"Fidelio" adlı sahne eserini kim besteledi?|Beethoven|Aram Haçaturyan|Mozart|Johann Strauss İİ
 "Nibelung Yüzüğü" adlı sahne eserini kim besteledi?|Richard Wagner|Richard Strauss|Léo Delibes|Ruggero Leoncavallo
 "Bahar Ayini" adlı sahne eserini kim besteledi?|İgor Stravinski|Giacomo Puccini|Gaetano Donizetti|Beethoven
 "Romeo ve Juliet (bale)" adlı sahne eserini kim besteledi?|Sergey Prokofyev|Richard Wagner|Aram Haçaturyan|Mozart
 "Faust (opera)" adlı sahne eserini kim besteledi?|Charles Gounod|Üzeyir Hacıbeyli|Claudio Monteverdi|Léo Delibes
 "Boris Godunov" adlı sahne eserini kim besteledi?|Modest Musorgski|İgor Stravinski|Mozart|Georges Bizet
-"Porgy ve Bess" adlı sahne eserini kim besteledi?|George Gershwin|Johann Strauss II|Giuseppe Verdi|Aram Haçaturyan
-"Salome" adlı sahne eserini kim besteledi?|Richard Strauss|Georges Bizet|Beethoven|Johann Strauss II
+"Porgy ve Bess" adlı sahne eserini kim besteledi?|George Gershwin|Johann Strauss İİ|Giuseppe Verdi|Aram Haçaturyan
+"Salome" adlı sahne eserini kim besteledi?|Richard Strauss|Georges Bizet|Beethoven|Johann Strauss İİ
 "Orfeo (1607)" adlı sahne eserini kim besteledi?|Claudio Monteverdi|Gaetano Donizetti|Ahmed Adnan Saygun|Georges Bizet
 "Giselle" adlı sahne eserini kim besteledi?|Adolphe Adam|George Gershwin|Claudio Monteverdi|Ahmed Adnan Saygun
 "Spartaküs (bale)" adlı sahne eserini kim besteledi?|Aram Haçaturyan|Ahmed Adnan Saygun|Gaetano Donizetti|Richard Wagner
 "Palyaço (Pagliacci)" adlı sahne eserini kim besteledi?|Ruggero Leoncavallo|Çaykovski|Giacomo Puccini|Beethoven
 "Özsoy (opera)" adlı sahne eserini kim besteledi?|Ahmed Adnan Saygun|Giuseppe Verdi|Sergey Prokofyev|Mozart
-"Leyla ile Mecnun (opera)" adlı sahne eserini kim besteledi?|Üzeyir Hacıbeyli|Gioachino Rossini|Richard Strauss|Johann Strauss II
+"Leyla ile Mecnun (opera)" adlı sahne eserini kim besteledi?|Üzeyir Hacıbeyli|Gioachino Rossini|Richard Strauss|Johann Strauss İİ
 "Aşk İksiri" adlı sahne eserini kim besteledi?|Gaetano Donizetti|Mozart|Aram Haçaturyan|Gioachino Rossini
 "Norma" adlı sahne eserini kim besteledi?|Vincenzo Bellini|Aram Haçaturyan|George Gershwin|Giuseppe Verdi
 "Coppélia" adlı sahne eserini kim besteledi?|Léo Delibes|Richard Strauss|Adolphe Adam|Richard Wagner
-"Yarasa (operet)" adlı sahne eserini kim besteledi?|Johann Strauss II|Gaetano Donizetti|Modest Musorgski|Mozart
+"Yarasa (operet)" adlı sahne eserini kim besteledi?|Johann Strauss İİ|Gaetano Donizetti|Modest Musorgski|Mozart
 "Saraydan Kız Kaçırma" adlı sahne eserini kim besteledi?|Mozart|Gioachino Rossini|Çaykovski|Ruggero Leoncavallo
 "Dört Mevsim" adlı eserin bestecisi kimdir?|Antonio Vivaldi|Gustav Holst|Maurice Ravel|Aram Haçaturyan
 "Ay Işığı Sonatı" adlı eserin bestecisi kimdir?|Beethoven|Franz Schubert|Frédéric Chopin|Erik Satie
@@ -2359,10 +2359,10 @@ Donald Judd hangi sanat akımının öncüsü ya da temsilcisidir?|minimalizm|po
 "Macar Rapsodileri" adlı eserin bestecisi kimdir?|Franz Liszt|Ulvi Cemal Erkin|Edvard Grieg|Georg Friedrich Händel
 "Devrim Etüdü" adlı eserin bestecisi kimdir?|Frédéric Chopin|Aram Haçaturyan|Johann Sebastian Bach|Camille Saint-Saëns
 "Yeni Dünya Senfonisi" adlı eserin bestecisi kimdir?|Antonín Dvořák|Felix Mendelssohn|Cemal Reşit Rey|Johann Pachelbel
-"Hayvanlar Karnavalı" adlı eserin bestecisi kimdir?|Camille Saint-Saëns|Johann Strauss II|Bedřich Smetana|Johann Pachelbel
+"Hayvanlar Karnavalı" adlı eserin bestecisi kimdir?|Camille Saint-Saëns|Johann Strauss İİ|Bedřich Smetana|Johann Pachelbel
 "Peer Gynt süiti" adlı eserin bestecisi kimdir?|Edvard Grieg|Erik Satie|Beethoven|Aram Haçaturyan
 "Finlandiya" adlı eserin bestecisi kimdir?|Jean Sibelius|Johannes Brahms|Antonín Dvořák|Antonio Vivaldi
-"Mavi Tuna" adlı eserin bestecisi kimdir?|Johann Strauss II|Beethoven|Ulvi Cemal Erkin|Mozart
+"Mavi Tuna" adlı eserin bestecisi kimdir?|Johann Strauss İİ|Beethoven|Ulvi Cemal Erkin|Mozart
 "Rapsodi in Blue" adlı eserin bestecisi kimdir?|George Gershwin|Aram Haçaturyan|Jean Sibelius|Gustav Holst
 "Kanon (re majör)" adlı eserin bestecisi kimdir?|Johann Pachelbel|Nikolay Rimski-Korsakov|Johann Sebastian Bach|Joseph Haydn
 "Gymnopédies" adlı eserin bestecisi kimdir?|Erik Satie|Sergey Prokofyev|Ahmed Adnan Saygun|Camille Saint-Saëns
@@ -2371,13 +2371,13 @@ Donald Judd hangi sanat akımının öncüsü ya da temsilcisidir?|minimalizm|po
 "Düğün Marşı (Bir Yaz Gecesi Rüyası)" adlı eserin bestecisi kimdir?|Felix Mendelssohn|Ulvi Cemal Erkin|Franz Schubert|Mozart
 "Alabalık Beşlisi" adlı eserin bestecisi kimdir?|Franz Schubert|Antonio Vivaldi|Joseph Haydn|Jean Sibelius
 "Sürpriz Senfoni" adlı eserin bestecisi kimdir?|Joseph Haydn|Sergey Prokofyev|Camille Saint-Saëns|Bedřich Smetana
-"Bir Sergiden Tablolar" adlı eserin bestecisi kimdir?|Modest Musorgski|Johann Strauss I|Nikolay Rimski-Korsakov|Edvard Grieg
-"İstiklal Marşı'nın bugünkü bestesi" adlı eserin bestecisi kimdir?|Osman Zeki Üngör|Joseph Haydn|Modest Musorgski|Johann Strauss I
+"Bir Sergiden Tablolar" adlı eserin bestecisi kimdir?|Modest Musorgski|Johann Strauss İ|Nikolay Rimski-Korsakov|Edvard Grieg
+"İstiklal Marşı'nın bugünkü bestesi" adlı eserin bestecisi kimdir?|Osman Zeki Üngör|Joseph Haydn|Modest Musorgski|Johann Strauss İ
 "Onuncu Yıl Marşı" adlı eserin bestecisi kimdir?|Cemal Reşit Rey|Franz Liszt|Johann Sebastian Bach|Beethoven
 "Köçekçe" adlı eserin bestecisi kimdir?|Ulvi Cemal Erkin|Edvard Grieg|Johann Pachelbel|Johann Sebastian Bach
 "Yunus Emre Oratoryosu" adlı eserin bestecisi kimdir?|Ahmed Adnan Saygun|Jean Sibelius|Modest Musorgski|Maurice Ravel
-"Vltava (Moldau)" adlı eserin bestecisi kimdir?|Bedřich Smetana|Johann Strauss I|Ahmed Adnan Saygun|Georg Friedrich Händel
-"Radetzky Marşı" adlı eserin bestecisi kimdir?|Johann Strauss I|Modest Musorgski|Ulvi Cemal Erkin|Felix Mendelssohn
+"Vltava (Moldau)" adlı eserin bestecisi kimdir?|Bedřich Smetana|Johann Strauss İ|Ahmed Adnan Saygun|Georg Friedrich Händel
+"Radetzky Marşı" adlı eserin bestecisi kimdir?|Johann Strauss İ|Modest Musorgski|Ulvi Cemal Erkin|Felix Mendelssohn
 "Bohemian Rhapsody" şarkısıyla ünlenen grup ya da şarkıcı kimdir?|Queen|Tarkan|AC|Radiohead
 "Billie Jean" şarkısıyla ünlenen grup ya da şarkıcı kimdir?|Michael Jackson|Oasis|The Rolling Stones|Barış Manço
 "Imagine" şarkısıyla ünlenen grup ya da şarkıcı kimdir?|John Lennon|ABBA|The Cranberries|Eagles
@@ -2517,7 +2517,7 @@ The Beatles hangi şehirde kuruldu?|Liverpool|Londra|Manchester|Dublin`,
 "Aşk-ı Memnu" adlı eserin yazarı kimdir?|Halid Ziya Uşaklıgil|Alexandre Dumas|Charles Dickens|Oscar Wilde
 "Yaban" adlı eserin yazarı kimdir?|Yakup Kadri Karaosmanoğlu|John Steinbeck|Carlo Collodi|Franz Kafka
 "Araba Sevdası" adlı eserin yazarı kimdir?|Recaizade Mahmut Ekrem|Aldous Huxley|Stefan Zweig|Carlo Collodi
-"Eylül" adlı eserin yazarı kimdir?|Mehmet Rauf|Thomas Mann|Mark Twain|Isaac Asimov
+"Eylül" adlı eserin yazarı kimdir?|Mehmet Rauf|Thomas Mann|Mark Twain|İsaac Asimov
 "Bereketli Topraklar Üzerinde" adlı eserin yazarı kimdir?|Orhan Kemal|Agatha Christie|Yakup Kadri Karaosmanoğlu|Mustafa Kutlu
 "Devlet Ana" adlı eserin yazarı kimdir?|Kemal Tahir|Stephen King|Paulo Coelho|Anthony Burgess
 "Dokuzuncu Hariciye Koğuşu" adlı eserin yazarı kimdir?|Peyami Safa|Franz Kafka|Ahmed Arif|Oğuz Atay
@@ -2544,7 +2544,7 @@ The Beatles hangi şehirde kuruldu?|Liverpool|Londra|Manchester|Dublin`,
 "Memleketimden İnsan Manzaraları" adlı eserin yazarı kimdir?|Nâzım Hikmet|Attilâ İlhan|Charlotte Brontë|Lewis Carroll
 "Safahat" adlı eserin yazarı kimdir?|Mehmet Âkif Ersoy|Fakir Baykurt|Latife Tekin|Michael Ende
 "Otuz Beş Yaş" adlı eserin yazarı kimdir?|Cahit Sıtkı Tarancı|Robert Louis Stevenson|Charles Baudelaire|Aziz Nesin
-"Kaldırımlar" adlı eserin yazarı kimdir?|Necip Fazıl Kısakürek|Isaac Asimov|İhsan Oktay Anar|Mary Shelley
+"Kaldırımlar" adlı eserin yazarı kimdir?|Necip Fazıl Kısakürek|İsaac Asimov|İhsan Oktay Anar|Mary Shelley
 "Han Duvarları" adlı eserin yazarı kimdir?|Faruk Nafiz Çamlıbel|Charles Dickens|Frank Herbert|Aldous Huxley
 "Sessiz Gemi" adlı eserin yazarı kimdir?|Yahya Kemal Beyatlı|Halide Edib Adıvar|Hüseyin Rahmi Gürpınar|Khaled Hosseini
 "Çile" adlı eserin yazarı kimdir?|Necip Fazıl Kısakürek|Thomas Mann|Namık Kemal|Kemal Tahir
@@ -2571,10 +2571,10 @@ The Beatles hangi şehirde kuruldu?|Liverpool|Londra|Manchester|Dublin`,
 "Simyacı" adlı eserin yazarı kimdir?|Paulo Coelho|Charles Baudelaire|Oğuz Atay|Khaled Hosseini
 "Küçük Prens" adlı eserin yazarı kimdir?|Antoine de Saint-Exupéry|Boris Pasternak|Anthony Burgess|Necip Fazıl Kısakürek
 "Satranç" adlı eserin yazarı kimdir?|Stefan Zweig|Oscar Wilde|Orhan Pamuk|Ray Bradbury
-"Martin Eden" adlı eserin yazarı kimdir?|Jack London|James Joyce|Isaac Asimov|Yusuf Atılgan
+"Martin Eden" adlı eserin yazarı kimdir?|Jack London|James Joyce|İsaac Asimov|Yusuf Atılgan
 "Yaşlı Adam ve Deniz" adlı eserin yazarı kimdir?|Ernest Hemingway|Charles Baudelaire|Ahmet Mithat Efendi|Maksim Gorki
 "Fareler ve İnsanlar" adlı eserin yazarı kimdir?|John Steinbeck|Yakup Kadri Karaosmanoğlu|Giovanni Boccaccio|Khaled Hosseini
-"Muhteşem Gatsby" adlı eserin yazarı kimdir?|F. Scott Fitzgerald|İvan Turgenyev|Isaac Asimov|James Joyce
+"Muhteşem Gatsby" adlı eserin yazarı kimdir?|F. Scott Fitzgerald|İvan Turgenyev|İsaac Asimov|James Joyce
 "Bülbülü Öldürmek" adlı eserin yazarı kimdir?|Harper Lee|Evliya Çelebi|Nihal Atsız|Robert Louis Stevenson
 "Çavdar Tarlasında Çocuklar" adlı eserin yazarı kimdir?|J. D. Salinger|Lev Tolstoy|Necip Fazıl Kısakürek|Reşat Nuri Güntekin
 "Gurur ve Önyargı" adlı eserin yazarı kimdir?|Jane Austen|Mihail Bulgakov|Stefan Zweig|Kemal Tahir
@@ -2604,13 +2604,13 @@ The Beatles hangi şehirde kuruldu?|Liverpool|Londra|Manchester|Dublin`,
 "Körlük" adlı eserin yazarı kimdir?|José Saramago|İhsan Oktay Anar|Fyodor Dostoyevski|Émile Zola
 "Teneke Trampet" adlı eserin yazarı kimdir?|Günter Grass|Alexandre Dumas|Paulo Coelho|Antoine de Saint-Exupéry
 "Bozkırkurdu" adlı eserin yazarı kimdir?|Hermann Hesse|Charlotte Brontë|Zülfü Livaneli|Aziz Nesin
-"Büyülü Dağ" adlı eserin yazarı kimdir?|Thomas Mann|Isaac Asimov|Daniel Defoe|J. M. Barrie
+"Büyülü Dağ" adlı eserin yazarı kimdir?|Thomas Mann|İsaac Asimov|Daniel Defoe|J. M. Barrie
 "Ulysses" adlı eserin yazarı kimdir?|James Joyce|Charlotte Brontë|Hakan Günday|Necip Fazıl Kısakürek
 "Mrs. Dalloway" adlı eserin yazarı kimdir?|Virginia Woolf|Cahit Sıtkı Tarancı|Mehmet Rauf|Adalet Ağaoğlu
 "Sineklerin Tanrısı" adlı eserin yazarı kimdir?|William Golding|Astrid Lindgren|Aldous Huxley|Roald Dahl
 "Otomatik Portakal" adlı eserin yazarı kimdir?|Anthony Burgess|Nâzım Hikmet|Michael Ende|José Saramago
 "Yüzüklerin Efendisi romanı" adlı eserin yazarı kimdir?|J. R. R. Tolkien|Ahmet Mithat Efendi|Oğuz Atay|Adalet Ağaoğlu
-"Narnia Günlükleri" adlı eserin yazarı kimdir?|C. S. Lewis|Necip Fazıl Kısakürek|Mark Twain|Isaac Asimov
+"Narnia Günlükleri" adlı eserin yazarı kimdir?|C. S. Lewis|Necip Fazıl Kısakürek|Mark Twain|İsaac Asimov
 "Alice Harikalar Diyarında" adlı eserin yazarı kimdir?|Lewis Carroll|Ernest Hemingway|Orhan Kemal|Charles Baudelaire
 "Peter Pan" adlı eserin yazarı kimdir?|J. M. Barrie|Evliya Çelebi|Oscar Wilde|Hermann Hesse
 "Pinokyo" adlı eserin yazarı kimdir?|Carlo Collodi|Kemal Tahir|Hermann Hesse|Alexandre Dumas
@@ -2621,7 +2621,7 @@ The Beatles hangi şehirde kuruldu?|Liverpool|Londra|Manchester|Dublin`,
 "Doğu Ekspresinde Cinayet" adlı eserin yazarı kimdir?|Agatha Christie|Frank Herbert|Namık Kemal|Cengiz Aytmatov
 "Medyum (The Shining)" adlı eserin yazarı kimdir?|Stephen King|İvan Turgenyev|Virginia Woolf|Günter Grass
 "Dune romanı" adlı eserin yazarı kimdir?|Frank Herbert|José Saramago|Yusuf Atılgan|Hüseyin Rahmi Gürpınar
-"Vakıf" adlı eserin yazarı kimdir?|Isaac Asimov|Emily Brontë|Namık Kemal|Carlo Collodi
+"Vakıf" adlı eserin yazarı kimdir?|İsaac Asimov|Emily Brontë|Namık Kemal|Carlo Collodi
 "İmkânsızın Şarkısı" adlı eserin yazarı kimdir?|Haruki Murakami|Alexandre Dumas|Adalet Ağaoğlu|Franz Kafka
 "Uçurtma Avcısı" adlı eserin yazarı kimdir?|Khaled Hosseini|Jonathan Swift|Şemsettin Sami|J. D. Salinger
 "Semerkant" adlı eserin yazarı kimdir?|Amin Maalouf|Şemsettin Sami|Sabahattin Ali|Günter Grass
@@ -2631,7 +2631,7 @@ The Beatles hangi şehirde kuruldu?|Liverpool|Londra|Manchester|Dublin`,
 "Kötülük Çiçekleri" adlı eserin yazarı kimdir?|Charles Baudelaire|Aziz Nesin|Halide Edib Adıvar|Necip Fazıl Kısakürek
 "İlyada" adlı eserin yazarı kimdir?|Homeros|Emily Brontë|Orhan Pamuk|Frank Herbert
 "Gulliver'in Gezileri" adlı eserin yazarı kimdir?|Jonathan Swift|Yusuf Atılgan|Ahmed Arif|Ahmet Mithat Efendi
-"Robinson Crusoe" adlı eserin yazarı kimdir?|Daniel Defoe|İhsan Oktay Anar|Isaac Asimov|Şemsettin Sami
+"Robinson Crusoe" adlı eserin yazarı kimdir?|Daniel Defoe|İhsan Oktay Anar|İsaac Asimov|Şemsettin Sami
 Raskolnikov hangi eserin kahramanıdır?|Suç ve Ceza|Gurur ve Önyargı|Kürk Mantolu Madonna|Saatleri Ayarlama Enstitüsü
 Jean Valjean hangi eserin kahramanıdır?|Sefiller|Çavdar Tarlasında Çocuklar|Vurun Kahpeye|Robinson Crusoe
 Sancho Panza hangi eserin kahramanıdır?|Don Kişot|Tutunamayanlar|Vurun Kahpeye|Anayurt Oteli
@@ -2976,12 +2976,12 @@ Amazon kim ya da kimler tarafından kuruldu?|Jeff Bezos|Larry Ellison|Brian Ches
 Google kim ya da kimler tarafından kuruldu?|Larry Page ve Sergey Brin|Jan Koum ve Brian Acton|Daniel Ek ve Martin Lorentzon|Reed Hastings ve Marc Randolph
 SpaceX kim ya da kimler tarafından kuruldu?|Elon Musk|Larry Page ve Sergey Brin|Pavel Durov|Jensen Huang ve arkadaşları
 Alibaba kim ya da kimler tarafından kuruldu?|Jack Ma|Jan Koum ve Brian Acton|Richard Branson|Elon Musk
-Telegram kim ya da kimler tarafından kuruldu?|Pavel Durov|Akio Morita ve Masaru Ibuka|Jan Koum ve Brian Acton|Kevin Systrom ve Mike Krieger
+Telegram kim ya da kimler tarafından kuruldu?|Pavel Durov|Akio Morita ve Masaru İbuka|Jan Koum ve Brian Acton|Kevin Systrom ve Mike Krieger
 Wikipedia kim ya da kimler tarafından kuruldu?|Jimmy Wales ve Larry Sanger|Jensen Huang ve arkadaşları|Michael Dell|Mark Zuckerberg
 Linux çekirdeği projesi kim ya da kimler tarafından kuruldu?|Linus Torvalds|Kevin Systrom ve Mike Krieger|Jeff Bezos|Larry Ellison
 Dell kim ya da kimler tarafından kuruldu?|Michael Dell|Reed Hastings ve Marc Randolph|Jeff Bezos|Daniel Ek ve Martin Lorentzon
 Dyson kim ya da kimler tarafından kuruldu?|James Dyson|Sedat Kapanoğlu|Richard Branson|Steve Jobs, Steve Wozniak ve Ronald Wayne
-Sony kim ya da kimler tarafından kuruldu?|Akio Morita ve Masaru Ibuka|Pavel Durov|Özdemir Bayraktar|Evan Spiegel ve arkadaşları
+Sony kim ya da kimler tarafından kuruldu?|Akio Morita ve Masaru İbuka|Pavel Durov|Özdemir Bayraktar|Evan Spiegel ve arkadaşları
 Baykar kim ya da kimler tarafından kuruldu?|Özdemir Bayraktar|Larry Ellison|Richard Branson|Jensen Huang ve arkadaşları
 Ekşi Sözlük kim ya da kimler tarafından kuruldu?|Sedat Kapanoğlu|Steve Jobs, Steve Wozniak ve Ronald Wayne|Jimmy Wales ve Larry Sanger|Daniel Ek ve Martin Lorentzon
 Yemeksepeti kim ya da kimler tarafından kuruldu?|Nevzat Aydın|Demet Mutlu|Michael Dell|Daniel Ek ve Martin Lorentzon
@@ -2992,9 +2992,9 @@ Airbnb kim ya da kimler tarafından kuruldu?|Brian Chesky ve arkadaşları|Reed 
 Oracle kim ya da kimler tarafından kuruldu?|Larry Ellison|Richard Branson|Brian Chesky ve arkadaşları|Jeff Bezos
 WhatsApp kim ya da kimler tarafından kuruldu?|Jan Koum ve Brian Acton|Elon Musk|Kevin Systrom ve Mike Krieger|Richard Branson
 Instagram kim ya da kimler tarafından kuruldu?|Kevin Systrom ve Mike Krieger|Nevzat Aydın|Reed Hastings ve Marc Randolph|Larry Ellison
-Snapchat kim ya da kimler tarafından kuruldu?|Evan Spiegel ve arkadaşları|Michael Dell|Jeff Bezos|Akio Morita ve Masaru Ibuka
-Spotify kim ya da kimler tarafından kuruldu?|Daniel Ek ve Martin Lorentzon|Larry Ellison|Demet Mutlu|Akio Morita ve Masaru Ibuka
-Nvidia kim ya da kimler tarafından kuruldu?|Jensen Huang ve arkadaşları|Demet Mutlu|Steve Jobs, Steve Wozniak ve Ronald Wayne|Akio Morita ve Masaru Ibuka
+Snapchat kim ya da kimler tarafından kuruldu?|Evan Spiegel ve arkadaşları|Michael Dell|Jeff Bezos|Akio Morita ve Masaru İbuka
+Spotify kim ya da kimler tarafından kuruldu?|Daniel Ek ve Martin Lorentzon|Larry Ellison|Demet Mutlu|Akio Morita ve Masaru İbuka
+Nvidia kim ya da kimler tarafından kuruldu?|Jensen Huang ve arkadaşları|Demet Mutlu|Steve Jobs, Steve Wozniak ve Ronald Wayne|Akio Morita ve Masaru İbuka
 Virgin kim ya da kimler tarafından kuruldu?|Richard Branson|Soichiro Honda|Jack Ma|James Dyson
 Honda kim ya da kimler tarafından kuruldu?|Soichiro Honda|Travis Kalanick ve Garrett Camp|Michael Dell|Daniel Ek ve Martin Lorentzon
 Uber kim ya da kimler tarafından kuruldu?|Travis Kalanick ve Garrett Camp|Sedat Kapanoğlu|Evan Spiegel ve arkadaşları|Elon Musk
@@ -3101,7 +3101,7 @@ Pong hangi yıla aittir?|1972|1992|1993|1991
 Türkiye'nin internete bağlanması hangi yıla aittir?|1993|1989|1984|1994
 Steam hangi yıla aittir?|2003|2011|1989|1972
 Minecraft'ın tam sürümü hangi yıla aittir?|2011|1994|1972|1991
-Walkman hangi şirketin ürünüdür?|Sony|Amazon|OpenAI|Togg
+Walkman hangi şirketin ürünüdür?|Sony|Amazon|OpenAİ|Togg
 Galaxy telefonlar hangi şirketin ürünüdür?|Samsung|Lenovo|Baykar|Amazon
 ThinkPad hangi şirketin ürünüdür?|Lenovo|Nintendo|Baykar|Amazon
 Xbox hangi şirketin ürünüdür?|Microsoft|Adobe|Nintendo|Tesla
@@ -3109,28 +3109,28 @@ Switch hangi şirketin ürünüdür?|Nintendo|Tesla|Qualcomm|Amazon
 Android hangi şirketin ürünüdür?|Google|Baykar|Amazon|Epic Games
 Photoshop hangi şirketin ürünüdür?|Adobe|iRobot|Nintendo|Qualcomm
 Kindle hangi şirketin ürünüdür?|Amazon|AMD|Epic Games|Sony
-AirPods hangi şirketin ürünüdür?|Apple|iRobot|OpenAI|Sony
+AirPods hangi şirketin ürünüdür?|Apple|iRobot|OpenAİ|Sony
 GeForce hangi şirketin ürünüdür?|Nvidia|Fujifilm|iRobot|Baykar
 Ryzen hangi şirketin ürünüdür?|AMD|Samsung|Fujifilm|Togg
-Core i7 hangi şirketin ürünüdür?|Intel|Amazon|Anthropic|Lenovo
+Core i7 hangi şirketin ürünüdür?|İntel|Amazon|Anthropic|Lenovo
 Alexa hangi şirketin ürünüdür?|Amazon|Microsoft|Renault|Nintendo
 Siri hangi şirketin ürünüdür?|Apple|Meta|Amazon|Nintendo
-Roomba hangi şirketin ürünüdür?|iRobot|Intel|Xiaomi|Microsoft
-Messenger hangi şirketin ürünüdür?|Meta|Amazon|Samsung|Intel
+Roomba hangi şirketin ürünüdür?|iRobot|İntel|Xiaomi|Microsoft
+Messenger hangi şirketin ürünüdür?|Meta|Amazon|Samsung|İntel
 Clio hangi şirketin ürünüdür?|Renault|Amazon|Samsung|Sega
-Model 3 hangi şirketin ürünüdür?|Tesla|Intel|Renault|Xiaomi
+Model 3 hangi şirketin ürünüdür?|Tesla|İntel|Renault|Xiaomi
 Bayraktar TB2 hangi şirketin ürünüdür?|Baykar|Renault|Nintendo|iRobot
 Brownie fotoğraf makinesi hangi şirketin ürünüdür?|Kodak|Apple|Epic Games|Togg
 Snapdragon hangi şirketin ürünüdür?|Qualcomm|Sony|Tesla|Togg
-Redmi hangi şirketin ürünüdür?|Xiaomi|Sega|Meta|Intel
+Redmi hangi şirketin ürünüdür?|Xiaomi|Sega|Meta|İntel
 Super Mario hangi şirketin ürünüdür?|Nintendo|Baykar|Amazon|Samsung
-Instax hangi şirketin ürünüdür?|Fujifilm|OpenAI|Lenovo|Amazon
+Instax hangi şirketin ürünüdür?|Fujifilm|OpenAİ|Lenovo|Amazon
 T10X hangi şirketin ürünüdür?|Togg|Xiaomi|Meta|Apple
 Excel hangi şirketin ürünüdür?|Microsoft|Sony|AMD|Samsung
-ChatGPT hangi şirketin ürünüdür?|OpenAI|Apple|Amazon|Adobe
+ChatGPT hangi şirketin ürünüdür?|OpenAİ|Apple|Amazon|Adobe
 Dreamcast hangi şirketin ürünüdür?|Sega|Apple|Tesla|Xiaomi
 Fortnite hangi şirketin ürünüdür?|Epic Games|Amazon|Samsung|Sony
-Claude hangi şirketin ürünüdür?|Anthropic|Intel|Microsoft|Baykar
+Claude hangi şirketin ürünüdür?|Anthropic|İntel|Microsoft|Baykar
 Barometre ne işe yarar?|hava basıncını ölçmeye|depremi kaydetmeye|elektrik üretmeye|yüksekliği ölçmeye
 Anemometre ne işe yarar?|rüzgâr hızını ölçmeye|hava basıncını ölçmeye|nemi ölçmeye|internete bağlanmaya
 Higrometre ne işe yarar?|nemi ölçmeye|rüzgâr hızını ölçmeye|yakıtla havayı karıştırmaya|araçta aküyü şarj etmeye

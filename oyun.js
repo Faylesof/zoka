@@ -17,7 +17,7 @@ const sade = s => {
   return s in SAYI ? String(SAYI[s]) : s.replace(/ /g, '');
 };
 const kucuk = s => String(s).toLocaleLowerCase('tr');
-const duzgun = s => kucuk(s).replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '').slice(0, 60);
+const duzgun = s => kucuk(String(s).replace(/(^|[^\p{L}])([IVX]+)(?!\p{L})/gu, (m, a, b) => a + b.toLowerCase())).replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '').slice(0, 60);
 const uzak = (a, b) => { let r = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const y = [i]; for (let k = 1; k <= b.length; k++) y[k] = Math.min(r[k] + 1, y[k - 1] + 1, r[k - 1] + (a[i - 1] !== b[k - 1])); r = y; } return r[b.length]; };
 const sayilar = s => (s.match(/\d+/g) || []).join();
 // Aynı cevap mı: büyük/küçük harf, Türkçe karakter ve ufak yazım hataları fark sayılmaz; sayılar birebir tutmalı
