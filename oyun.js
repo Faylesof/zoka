@@ -74,12 +74,21 @@ function yeniTur() {
   if (G.q.c !== 'Bizim sorular') yaz('gorulen', [...new Set([...al('gorulen', []), G.q.q])]);
   G.sure = G.sy; G.bit = Date.now() + G.sure * 1000; yay();
 }
+// Kurucunun yazdığı soruların hazır yanlış cevabı yok: sayıysa yakın sayılar, değilse bankadan benzer uzunlukta cevaplar.
+function yedekYem(c) {
+  c = duzgun(c);
+  if (/\d/.test(c)) return kar([-3, -2, -1, 1, 2, 3, 4, 5]).map(k => c.replace(/\d+/, s => String(Math.abs(+s + k)))).filter(x => x !== c);
+  const kel = c.split(' ').length;
+  return kar(Object.keys(SORULAR).flatMap(k => ayir(SORULAR[k], k)).map(q => duzgun(q.a[0])).filter(x => !/\d/.test(x)))
+    .map(x => [Math.abs(x.length - c.length) + 4 * Math.abs(x.split(' ').length - kel), x]).sort((a, b) => a[0] - b[0]).slice(0, 40).sort(() => Math.random() - .5).map(x => x[1]);
+}
 function oylama() {
   const m = new Map();
   m.set(sade(G.q.a[0]), { t: duzgun(G.q.a[0]), by: [], ok: true });
   for (const [id, t] of Object.entries(G.sahte)) { const k = sade(t); if (m.has(k)) m.get(k).by.push(id); else m.set(k, { t: duzgun(t), by: [id] }); }
-  const hedef = Math.max(4, Math.min(6, oyuncular().length + 1));
-  for (const d of G.yem) if (m.size < hedef && ![...m.values()].some(o => benzer(o.t, d))) m.set(sade(d), { t: duzgun(d), by: [] });
+  // Bilgisayar yalnızca şık sayısını 4'e tamamlar: 2 kişide 1 şık ekler, 3 kişi ve üstünde eklemez.
+  const ekle = l => { for (const d of l) if (m.size < 4 && !dogruMu(d, G.q) && ![...m.values()].some(o => benzer(o.t, d))) m.set(sade(d), { t: duzgun(d), by: [] }); };
+  ekle(G.yem); if (m.size < 4) ekle(yedekYem(G.q.a[0]));
   G.sec = kar(m.values()); G.f = 'oy'; G.sure = G.so; G.bit = Date.now() + G.sure * 1000; yay();
 }
 function goster() {
