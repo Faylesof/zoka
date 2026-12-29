@@ -198,7 +198,8 @@ const KAT = { 'Tuhaf ama gerçek': ['🤯', '#f0592b', '#b8330d'], 'Hayvanlar': 
 const yuz = av => `<span class="a">${av}</span>`;
 const kisiAv = id => { const p = S.p.find(x => x.id === id); return p ? yuz(p.av) : ''; };
 const X = '<button class="x" data-a="cik" aria-label="Çık">' + IK.x + '</button>';
-let mod = 'kur';
+let mod = 'kur', soz = '';
+const SOZ = { biz: ['Biz kimmiyiz', 'bizde birileriyiz'], nasil: ['Nasıl oynanır', 'şuna da tıklamazsın ya'] };
 const ad = id => { const p = S.p.find(x => x.id === id); return p ? esc(p.ad) : 'ayrılan oyuncu'; };
 const baglanti = () => location.origin + location.pathname + '#' + kod;
 let davetKodu = '';
@@ -216,7 +217,10 @@ function giris() {
   <div class="av" role="group" aria-label="Simgen">${AV.map(a => `<button data-a="av" data-v="${a}" class="${a === ben.av ? 'on' : ''}" aria-pressed="${a === ben.av}" aria-label="${a}">${yuz(a)}</button>`).join('')}</div>
   ${davetKodu ? `<div class="rib">Oyun ${davetKodu}</div><button class="b" data-a="katil">${devam ? 'Oyununa geri dön' : 'Oyuna katıl'}</button><button class="link" data-a="kur">Yeni oyun kur</button>`
   : `<div class="rib">Modunu seç</div><div class="mod">${m('katil', 'm1', 'Oyuna katıl')}${m('kur', 'm2', 'Oyun kur')}</div>${mod === 'kur' ? '' : kodKutu}<button class="b" data-a="${mod}">${{ kur: 'Oyun oluştur', katil: 'Katıl' }[mod]}</button>`}
-  <p id="hata" class="warn" role="alert" hidden></p>`);
+  <p id="hata" class="warn" role="alert" hidden></p>
+  <div class="iki">${Object.entries(SOZ).map(([k, [t]]) => `<button class="g" data-a="soz" data-v="${k}" aria-pressed="${soz === k}">${t}</button>`).join('')}</div>
+  <p class="soz" role="status">${soz ? SOZ[soz][1] : ''}</p>
+  <p class="imza">EşrefKek Studios</p>`);
   $('ad').value = ad; if ($('kod')) $('kod').value = kd;
 }
 function qr() { const q = qrcode(0, 'M'); q.addData(baglanti()); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
@@ -231,7 +235,7 @@ function lobi() {
   return h + `<h3>Soru sayısı</h3>${secim('n', [5, 10, 15, 20], G.n, v => v)}
   <h3>Cevap yazma süresi</h3>${secim('sy', [45, 75, 120], G.sy, v => v + ' sn')}
   <h3>Konular</h3><div class="kat">${[...Object.keys(SORULAR), ...(oz ? ['Bizim sorular'] : [])].map(c => `<button data-a="kat" data-v="${c}" style="--c:${KAT[c][1]};--d:${KAT[c][2]}" class="${G.kat.includes(c) ? 'on' : ''}" aria-pressed="${G.kat.includes(c)}"><span>${KAT[c][0]}</span>${c}</button>`).join('')}</div>
-  <details ${acikOzel ? 'open' : ''} id="ozelk"><summary>Kendi sorularını ekle${oz ? ' (' + oz + ')' : ''}</summary><form id="ozf" class="list"><label>Soru<input type="text" id="ozs" maxlength="200" placeholder="Ayşe'nin ilk telefonu neydi?" autocomplete="off"></label><label>Doğru cevap<input type="text" id="ozc" maxlength="60" placeholder="nokia 3310" autocomplete="off" autocapitalize="none"></label><button class="g">Soruyu ekle</button></form>${oz ? `<ul class="ozl">${ol.map((x, i) => `<li><span>${esc(x.q)}<b>${esc(duzgun(x.a))}</b></span><button data-a="ozsil" data-v="${i}" aria-label="Soruyu sil">✕</button></li>`).join('')}</ul>` : ''}</details>
+  <details ${acikOzel ? 'open' : ''} id="ozelk"><summary>Kendi sorularını ekle${oz ? ' (' + oz + ')' : ''}</summary><form id="ozf" class="list"><label>Soru<input type="text" id="ozs" maxlength="200" placeholder="Babam böyle pasta yapmayı nerden öğrendi" autocomplete="off"></label><label>Doğru cevap<input type="text" id="ozc" maxlength="60" placeholder="doktor otker" autocomplete="off" autocapitalize="none"></label><button class="g">Soruyu ekle</button></form>${oz ? `<ul class="ozl">${ol.map((x, i) => `<li><span>${esc(x.q)}<b>${esc(duzgun(x.a))}</b></span><button data-a="ozsil" data-v="${i}" aria-label="Soruyu sil">✕</button></li>`).join('')}</ul>` : ''}</details>
   ${basla}`;
 }
 const soru = () => `<div class="q"><p>${esc(S.c)}</p><h2>${esc(S.q)}</h2></div>`;
@@ -311,6 +315,7 @@ function sayac() {
 const hata = t => { const e = $('hata'); e.textContent = t; e.hidden = false; e.scrollIntoView({ block: 'nearest' }); };
 const EYLEM = {
   av(v) { ben.av = v; yaz('ben', ben); giris(); },
+  soz(v) { soz = soz === v ? '' : v; giris(); const e = document.querySelector('.soz'); if (soz) e.scrollIntoView({ block: 'nearest' }); },
   gor(v) { odaAcik = v === 'oda'; ciz(); },
   mod(v) { mod = v; giris(); if (v !== 'kur') $('kod').focus(); },
   kur() {
