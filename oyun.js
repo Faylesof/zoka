@@ -141,6 +141,30 @@ function emojiGoster(m) {
   u.className = 'ucan'; u.textContent = m.e; u.style.left = r.left + r.width / 2 + (Math.random() * 30 - 15) + 'px'; u.style.top = r.top + 'px';
   document.body.append(u); setTimeout(() => u.remove(), 2200);
 }
+/* ---------- Sohbet: yalnızca açık telefonların belleğinde durur, hiçbir yere kaydedilmez ---------- */
+let sohbet = [], okunmadi = 0, balonT = 0;
+function sohbetAl(m) {
+  if (atildi || !S || typeof m.t !== 'string' || typeof m.n !== 'string' || sohbet.some(x => x.n === m.n)) return;
+  const p = S.p.find(x => x.id === m.id), t = m.t.trim().slice(0, 200); if (!p || !t) return;
+  sohbet.push({ n: m.n, id: p.id, ad: p.ad, av: p.av, t }); if (sohbet.length > 100) sohbet.shift();
+  if ($('sohbet').open) return sohbetCiz(p.id === ben.id);
+  okunmadi++; $('balon').textContent = p.av + ' ' + p.ad + ': ' + t; $('balon').hidden = false;
+  clearTimeout(balonT); balonT = setTimeout(() => { $('balon').hidden = true; }, 4000); ciz();
+}
+function sohbetCiz(alta) {
+  const l = $('sl'), dip = alta || l.scrollHeight - l.scrollTop - l.clientHeight < 80;
+  set(l, sohbet.length ? sohbet.map(x => `<div class="${x.id === ben.id ? 'ben' : ''}">${yuz(x.av)}<p><b>${esc(x.ad)}</b>${esc(x.t)}</p></div>`).join('') : '<p class="bos">Henüz mesaj yok. Yazılanlar oda kapanınca silinir.</p>');
+  if (dip) l.scrollTop = l.scrollHeight;
+}
+function sohbetYolla() {
+  const t = $('sy').value.trim(); if (!t || !oda || !oda.bagli()) return;
+  const m = { k: 'c', id: ben.id, t, n: Math.random().toString(36).slice(2) };
+  $('sy').value = ''; sohbetAl(m); oda.gonder(m);
+}
+function sohbetSil() { sohbet = []; okunmadi = 0; clearTimeout(balonT); $('balon').hidden = true; $('sy').value = ''; set($('sl'), ''); if ($('sohbet').open) $('sohbet').close(); }
+// Klavye açılınca pencere görünen alana sığsın
+function sohbetBoy() { const v = window.visualViewport, s = $('sohbet'); if (!v || !s.open) return; s.style.top = v.offsetTop + 'px'; s.style.height = v.height + 'px'; $('sl').scrollTop = $('sl').scrollHeight; }
+if (window.visualViewport) for (const x of ['resize', 'scroll']) visualViewport.addEventListener(x, sohbetBoy);
 function gorunum() {
   const acik = G.f === 'sonuc', kim = G.f === 'yaz' ? G.sahte : G.oy;
   const s = { k: 's', s: an(), f: G.f, kur: ben.id, tur: G.gid ? turAdi() : '', no: G.no, top: G.top, sure: G.sure, kal: G.bit ? Math.max(0, G.bit - Date.now()) : 0, at: Object.keys(G.at), n: G.n,
@@ -170,13 +194,13 @@ function durum(s) {
 }
 const sakla = () => yaz('cevap', { tur, f: sahte, d: den, o: oy });
 async function gir(k) {
-  kod = k; atildi = odaAcik = false; ilk.clear(); S = null; tur = ''; sahte = ''; oy = null; sonDurum = Date.now();
+  sohbetSil(); kod = k; atildi = odaAcik = false; ilk.clear(); S = null; tur = ''; sahte = ''; oy = null; sonDurum = Date.now();
   G = al('oda-' + kod, null);
   if (G) { G.kat = G.kat.filter(c => SORULAR[c]); if (!G.kat.length) G.kat = Object.keys(SORULAR); }
   history.replaceState(null, '', location.pathname + location.search + '#' + kod);
   if (G) for (const p of oyuncular()) if (p.id !== ben.id) p.gor = Date.now();
   ciz();
-  try { oda = await odaAc(kod, m => { if (!m) return kurucu() ? yay() : yolla(); if (m.k === 'e') return emojiGoster(m); if (m.k === 'kapat') { if (!kurucu() && S && m.kur === S.kur) cik('Oyunu kuran kişi odayı kapattı.'); return; } if (kurucu()) isle(m); else if (m.k === 's' && m.p && Array.isArray(m.at)) durum(m); }); }
+  try { oda = await odaAc(kod, m => { if (!m) return kurucu() ? yay() : yolla(); if (m.k === 'e') return emojiGoster(m); if (m.k === 'c') return sohbetAl(m); if (m.k === 'kapat') { if (!kurucu() && S && m.kur === S.kur) cik('Oyunu kuran kişi odayı kapattı.'); return; } if (kurucu()) isle(m); else if (m.k === 's' && m.p && Array.isArray(m.at)) durum(m); }); }
   catch { return set($('net'), 'Bağlantı kurulamadı. Sayfayı https adresinden, güncel bir tarayıcıyla aç.'); }
   yolla(); if (kurucu()) yay();
   let son = Date.now(), n = 0;
@@ -199,14 +223,14 @@ document.addEventListener('visibilitychange', () => { uyanik(); if (!document.hi
 function cik(not) {
   if (oda) { const o = oda, son = kurucu() ? { k: 'kapat', kur: ben.id } : { k: 'p', id: ben.id, git: 1 }; oda.gonder(son); setTimeout(() => o.gonder(son), 250); setTimeout(() => o.kapat(), 700); }
   if (kurucu()) { if (G.f !== 'lobi') yaz('ozel', null); yaz('oda-' + kod, null); }
-  clearInterval(saat); kod = ''; oda = G = S = null; atildi = false; kilit && kilit.release && kilit.release().catch(() => {}); kilit = null;
+  sohbetSil(); clearInterval(saat); kod = ''; oda = G = S = null; atildi = false; kilit && kilit.release && kilit.release().catch(() => {}); kilit = null;
   history.replaceState(null, '', location.pathname + location.search); ciz(); if (typeof not === 'string') hata(not);
 }
 
 /* ---------- Ekranlar ---------- */
 const BALIK = `<svg viewBox="58 20 290 250" aria-hidden="true"><path d="M318 0v138" stroke="#fff" stroke-width="4"/><circle cx="318" cy="66" r="15" fill="#fff"/><path d="M303 66a15 15 0 0 1 30 0z" fill="#ff4d6d"/><path d="M318 143v66a27 27 0 0 1-54 0l0-10 17 15" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="318" cy="137" r="8" fill="none" stroke="#fff" stroke-width="5"/><path fill="#d17a08" d="M136 214l-66-46q14 44-4 92z"/><path fill="#ffb52e" d="M112 214q46-68 118-52 34 8 50 38l-28 14 22 16q-22 38-70 40-54 0-92-56z"/><path fill="#e88f12" d="M112 214q54 34 162 16-22 38-70 40-54 0-92-56z"/><path fill="#ff5fa8" d="M160 168q28-36 66-7-30 0-66 7zM172 216q-34 4-40 34 32 4 56-24z"/><circle cx="231" cy="190" r="14" fill="#fff"/><circle cx="236" cy="190" r="7" fill="#1b2768"/></svg>`;
 const ciz1 = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IK = { kur: ciz1('<path d="M12 4v16M4 12h16"/>'), katil: ciz1('<circle cx="9" cy="8" r="4"/><path d="M2 20q1-6 7-6t7 6M19 8v6M16 11h6"/>'), x: ciz1('<path d="M6 6l12 12M18 6L6 18"/>').replace('<svg', '<svg width="22" height="22"') };
+const IK = { soz: ciz1('<path d="M4 5h16v11H11l-5 4v-4H4z"/>').replace('<svg', '<svg width="24" height="24"'), kur: ciz1('<path d="M12 4v16M4 12h16"/>'), katil: ciz1('<circle cx="9" cy="8" r="4"/><path d="M2 20q1-6 7-6t7 6M19 8v6M16 11h6"/>'), x: ciz1('<path d="M6 6l12 12M18 6L6 18"/>').replace('<svg', '<svg width="22" height="22"') };
 const KAT = { 'Tuhaf ama gerçek': ['🤯', '#f0592b', '#b8330d'], 'Hayvanlar': ['🦊', '#1a9a63', '#0b6a42'], 'Coğrafya': ['🌍', '#2284d8', '#135a9e'], 'Tarih': ['🏺', '#b06a24', '#7c4410'], 'Yeme içme': ['🍕', '#dd3557', '#a3183a'], 'Bilim': ['🔬', '#7a48e0', '#5226ad'], 'Eski kelimeler': ['📜', '#8a6420', '#5f420d'], 'Film ve ekran': ['🎬', '#c93292', '#8f1b66'], 'Spor': ['⚽', '#0f8f98', '#07626a'], 'Kültür sanat': ['🎨', '#d9480f', '#9a3008'], 'Müzik': ['🎵', '#5b5bd6', '#3a3aa0'], 'Edebiyat': ['📚', '#2f7d4f', '#1c5534'], 'Mitoloji': ['🐉', '#a3472f', '#6f2a19'], 'Teknoloji': ['💡', '#3b6fb5', '#234a80'], 'Atasözleri ve deyimler': ['💬', '#b0467f', '#7a2954'], 'Bizim sorular': ['✏️', '#5a6580', '#3b4460'] };
 const yuz = av => `<span class="a">${av}</span>`;
 const kisiAv = id => { const p = S.p.find(x => x.id === id); return p ? yuz(p.av) : ''; };
@@ -304,10 +328,10 @@ function son() {
 }
 function ciz() {
   if (!kod) return giris();
-  if (atildi) { set($('top'), X + '<b>Zoka</b>'); set($('strip'), ''); return set($('main'), '<div class="wait"><p class="big">Oyundan çıkarıldın</p></div>'); }
+  if (atildi) { sohbetSil(); set($('top'), X + '<b>Zoka</b>'); set($('strip'), ''); return set($('main'), '<div class="wait"><p class="big">Oyundan çıkarıldın</p></div>'); }
   const oyunda = S && (S.f === 'yaz' || S.f === 'oy' || S.f === 'sonuc');
   document.body.dataset.f = S ? S.f : 'lobi';
-  set($('top'), X + (oyunda ? `<span id="sn" class="pill"></span><span class="pill r">${S.no} / ${S.top}</span>` : '<b>Zoka</b>'));
+  set($('top'), '<div class="sol">' + X + (S ? `<button class="x" data-a="sohbet" aria-label="Sohbet${okunmadi ? ', ' + okunmadi + ' yeni mesaj' : ''}">${IK.soz}${okunmadi ? `<i>${okunmadi > 9 ? '9+' : okunmadi}</i>` : ''}</button>` : '') + '</div>' + (oyunda ? `<span id="sn" class="pill"></span><span class="pill r">${S.no} / ${S.top}</span>` : '<b>Zoka</b>'));
   if (!S) { set($('strip'), ''); return set($('main'), `<div class="wait"><p class="big">${kod} aranıyor</p><p>Oyunu kuran telefonda sayfanın açık olması gerekiyor. Kodun doğru olduğuna da bak.</p></div>`); }
   const oc = document.activeElement && document.activeElement.id;
   const c = $('cevap'); if (c) taslak = c.value; else if (uyari) taslak = '';
@@ -322,12 +346,18 @@ function sayac() {
   set($('net'), !oda.bagli() ? 'Bağlanıyor…' : kop && !atildi ? 'Oyunu kuran telefondan ses yok. Ekranı açılınca oyun kaldığı yerden sürer.' : '');
   const k = bitis && !kop ? Math.max(0, bitis - Date.now()) : 0, b = $('bar');
   if ($('sn')) { const n = Math.ceil(k / 1000); $('sn').textContent = bitis ? (n / 60 | 0) + ':' + String(n % 60).padStart(2, '0') : ''; $('sn').classList.toggle('low', !!bitis && k < 10000); }
+  if ($('sohbet').open) {
+    const is = S && !S.p.some(p => p.id === ben.id && p.ok) && (S.f === 'yaz' && !sahte ? 'Yalanını yazmadın' : S.f === 'oy' && oy == null ? 'Oy vermedin' : '');
+    set($('sd'), !oda.bagli() ? 'Bağlanıyor…' : is ? is + ' ' + $('sn').textContent : '');
+  }
   if (b) { b.firstChild.style.transform = `scaleX(${Math.min(1, k / 1000 / S.sure)})`; b.classList.toggle('low', k < 10000); }
 }
 const hata = t => { const e = $('hata'); e.textContent = t; e.hidden = false; e.scrollIntoView({ block: 'nearest' }); };
 const EYLEM = {
   av(v) { ben.av = v; yaz('ben', ben); giris(); },
   soz(v) { $('popyazi').textContent = SOZ[v][1]; $('pop').showModal(); },
+  sohbet() { okunmadi = 0; $('balon').hidden = true; ciz(); $('sohbet').showModal(); sohbetBoy(); sohbetCiz(true); sayac(); },
+  sohbetkapat() { $('sohbet').close(); },
   popkapat() { $('pop').close(); },
   gor(v) { odaAcik = v === 'oda'; ciz(); },
   mod(v) { mod = v; giris(); if (v !== 'kur') $('kod').focus(); },
@@ -354,6 +384,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a]')
 $('pop').addEventListener('click', e => { if (e.target === $('pop')) $('pop').close(); });
 document.addEventListener('submit', e => {
   e.preventDefault();
+  if (e.target.id === 'sf') { sohbetYolla(); return $('sy').focus(); }
   if (e.target.id === 'ozf') { const bos = ['ozs', 'ozc'].find(x => !sade($(x).value)); if (bos) return $(bos).focus(); acikOzel = true; ozelEkle(); yay(); return $('ozs').focus(); }
   const v = duzgun($('cevap').value); if (!sade(v) || sahte) return;
   sahte = v; den++; uyari = ''; sakla(); yolla(); ciz();
