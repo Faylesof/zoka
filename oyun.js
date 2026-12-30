@@ -55,7 +55,7 @@ const an = () => (seq = Math.max(seq + 1, Date.now()));
 
 /* ---------- Kurucu: oyunun tek doğru hâli bu telefonda durur ---------- */
 const kurucu = () => !!G;
-const canli = p => !!p.bot || p.id === ben.id || Date.now() - p.gor < 14000;
+const canli = p => p.id === ben.id || Date.now() - p.gor < 14000;
 const oyuncular = () => Object.values(G.p);
 // "Kim bilir?" modu: herkes oyunun başında kendi sorularını cevaplar, sonra bu sorular tek tek oynanır. Bilgisayar şık eklemez, o yüzden en az 4 kişi gerekir.
 const kimMi = () => G.mod === 'kim';
@@ -88,12 +88,12 @@ function hazirlik() {
 }
 function kisSoru(p) {
   const s = G.yedek.pop(); yaz('gorulenkim', [...new Set([...al('gorulenkim', []), s])]);
-  return { s, q: s.replace(/\{(.*?)\}/g, (m, t) => taki(p.ad, t)), a: '', deg: 0 };
+  return { q: s.replace(/\{(.*?)\}/g, (m, t) => taki(p.ad, t)), a: '', deg: 0 };
 }
 const kisVer = p => { G.kis[p.id] = Array.from({ length: G.kb }, () => kisSoru(p)); };
 function hazirBitti() {
   const l = {}; let once = '';
-  for (const [id, k] of Object.entries(G.kis)) { const v = kar(k.filter(x => sade(x.a))).map(x => ({ c: 'Kim bilir?', q: x.q, a: [x.a], d: [], s: x.s, kim: id })); if (v.length) l[id] = v; }
+  for (const [id, k] of Object.entries(G.kis)) { const v = kar(k.filter(x => sade(x.a))).map(x => ({ c: 'Kim bilir?', q: x.q, a: [x.a], d: [], kim: id })); if (v.length) l[id] = v; }
   G.deste = [];
   // Art arda aynı kişi gelmesin diye her adımda sorusu en çok kalan başka birinden alınır
   for (;;) {
@@ -189,23 +189,6 @@ function hepsiMi() {
   const a = oyuncular().filter(canli);
   if (a.length > 1 && a.every(hazirMi) && G.bit - Date.now() > 1200) G.bit = Date.now() + 1200;
 }
-/* ---------- Deneme botları: kurucunun telefonunda oynar, yalnızca kurucu eklerse vardır ---------- */
-const botlar = () => oyuncular().filter(p => p.bot);
-function botOyna() {
-  if (!SURELI.includes(G.f)) return;
-  let degisti = false;
-  for (const p of botlar()) {
-    if (hazirMi(p) || Math.random() > .15) continue;
-    if (G.f === 'hazir') { for (const x of G.kis[p.id]) x.a = duzgun(kar(BOTCEVAP[x.s])[0]); G.hz[p.id] = 1; }
-    else if (G.f === 'yaz') {
-      const uyar = t => !dogruMu(t, G.q) && !Object.values(G.sahte).some(x => benzer(x, t));
-      const f = kar(kimMi() ? BOTCEVAP[G.q.s] : G.q.d).find(uyar) || (kimMi() ? kar(Object.values(BOTCEVAP).flat()) : yedekYem(G.q.a[0])).find(uyar);
-      if (!f) continue; G.sahte[p.id] = duzgun(f);
-    } else { const l = G.sec.map((x, i) => i).filter(i => !G.sec[i].by.includes(p.id)); if (!l.length) continue; G.oy[p.id] = kar(l)[0]; }
-    degisti = true;
-  }
-  if (degisti) { hepsiMi(); yay(); }
-}
 /* ---------- Oda emojileri: kalıcı değil, gelen gösterir ---------- */
 const EMO = ['😂', '😱', '🤔', '😎', '😡', '👏', '❤️', '🐟'];
 const goruldu = new Set(); let sonEmoji = 0;
@@ -295,7 +278,6 @@ async function gir(k) {
     if (kurucu()) {
       if (ara > 4000) { if (G.bit) G.bit += ara; for (const p of oyuncular()) p.gor += ara; }
       if (G.bit && t >= G.bit && SURELI.includes(G.f)) ilerle();
-      botOyna();
       if (n % 5 === 0) { hepsiMi(); yay(); }
     }
     if (n % 8 === 0 || S && S.f === 'hazir' && !kendi.ht && bitis && bitis - t < 2000) yolla();
@@ -354,7 +336,6 @@ function lobi() {
   if (!kurucu()) return h + `<div class="wait" style="padding:4px 0 0"><p class="big">İçeridesin</p><p>${S.mod === 'kim' ? KIM_NOT : 'Oyunu kuran kişi başlatınca soru burada açılacak.'}</p></div>${lobiOda()}`;
   const basla = `<button class="b" data-a="basla" id="basla" ${S.p.length < enAz() ? 'disabled' : ''}>${S.p.length < enAz() ? `En az ${enAz()} oyuncu gerekli` : 'Oyunu başlat'}</button>`;
   h += `<div class="chips" role="group" aria-label="Görünüm"><button data-a="gor" data-v="ayar" class="${odaAcik ? '' : 'on'}" aria-pressed="${!odaAcik}">Ayarlar</button><button data-a="gor" data-v="oda" class="${odaAcik ? 'on' : ''}" aria-pressed="${odaAcik}">Odayı gör (${S.p.length})</button></div>`;
-  h += `<button class="g" data-a="bot">${botlar().length ? 'Botları çıkar' : 'Denemek için 3 bot ekle'}</button>`;
   if (odaAcik) return h + lobiOda() + basla;
   const ol = ozel(), oz = ol.length;
   const k = kimMi();
@@ -402,7 +383,7 @@ function bana(i) {
   if (!S.p.some(p => p.id === ben.id)) return '';
   const n = S.sec.filter(o => !o.ok && o.by.includes(ben.id)).reduce((t, o) => t + o.sc.length, 0), d = S.sec.some(o => o.ok && o.sc.includes(ben.id)), y = S.sec.find(o => !o.ok && o.sc.includes(ben.id));
   if (S.kim === ben.id) { const t = S.sec.find(o => o.ok).sc.length; return `<div class="kutu bana" style="--i:${i}">${t ? `<b>${t} kişi seni tanıdı!</b><span class="pill">${t * S.x} puan</span>` : '<b>Kimse seni tanıyamadı!</b>'}</div>`; }
-  return `<div class="kutu bana" style="--i:${i}">${n ? `<div class="rib k">Harikasın</div><b>${n} kişiye yutturdun!</b><span class="pill">${n * 2 * S.x} puan</span>` : ''}${d ? '<b>Doğru cevabı bildin</b><span class="pill">${S.x} puan</span>' : ''}${y ? '<b>Zokayı yuttun!</b>' : !n && !d ? '<b>Bu tur puan yok</b>' : ''}</div>`;
+  return `<div class="kutu bana" style="--i:${i}">${n ? `<div class="rib k">Harikasın</div><b>${n} kişiye yutturdun!</b><span class="pill">${n * 2 * S.x} puan</span>` : ''}${d ? `<b>Doğru cevabı bildin</b><span class="pill">${S.x} puan</span>` : ''}${y ? '<b>Zokayı yuttun!</b>' : !n && !d ? '<b>Bu tur puan yok</b>' : ''}</div>`;
 }
 function sonuc() {
   const ileri = kurucu() ? `<button class="b" data-a="sonraki">${S.no >= S.top ? 'Kazananı göster' : 'Sıradaki soru'}</button>` : '';
@@ -487,13 +468,8 @@ const EYLEM = {
   tip(v) { G.mod = v; yay(); }, n(v) { G.n = +v; yay(); }, sy(v) { G.sy = +v; yay(); },
   kat(v) { const i = G.kat.indexOf(v); if (i < 0) G.kat.push(v); else if (G.kat.length > 1) G.kat.splice(i, 1); yay(); },
   ozsil(v) { const l = ozel(); l.splice(+v, 1); yaz('ozel', l); yay(); },
-  bot() {
-    const b = botlar(); if (b.length) for (const p of b) delete G.p[p.id];
-    else [['Bot Ada', '🐸'], ['Bot Efe', '🦈'], ['Bot Nil', '🐢']].forEach(([ad, av], i) => { if (oyuncular().length < 16) { const id = 'bot' + i; G.p[id] = { id, bot: 1, ad, av, puan: 0, kandir: 0, s: 0 }; } });
-    yay();
-  },
   degis(v) { kendi.deg[v] = 1; delete kendi.h[S.kis[ben.id][v][0]]; $('h' + v).value = ''; yaz('kendi', kendi); yolla(); },
-  at(v) { if (!G.p[v].bot) G.at[v] = 1; delete G.p[v]; yay(); },
+  at(v) { G.at[v] = 1; delete G.p[v]; yay(); },
   basla() { if (oyuncular().length < enAz()) return; ozelEkle(); baslat(); }, sonraki() { if (G.f === 'sonuc') yeniTur(); }, tekrar() { G.f = 'lobi'; G.bit = 0; G.deste = []; G.q = null; G.sec = []; G.sahte = {}; G.yem = []; G.tani = {}; G.giz = {}; for (const p of oyuncular()) if (!canli(p)) delete G.p[p.id]; yay(); },
   emoji(v) { if (Date.now() - sonEmoji < 250) return; sonEmoji = Date.now(); emojiYolla(ben.id, v); },
   oy(v) { if (oy != null) return; oy = +v; sakla(); yolla(); ciz(); }
