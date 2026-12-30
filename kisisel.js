@@ -324,12 +324,12 @@ const KISISEL = `
 {} fal baktırsa ne duymak ister?
 {} bir robotla arkadaş olsa ona ne öğretir?
 {} evdeki eşyalar konuşsa ona ilk hangisi kızar?
-{} yatağı konuşsa ona ne der?
-{} telefonu konuşsa ona ne der?
-{} buzdolabı konuşsa ona ne der?
-{} ayakkabıları konuşsa ona ne der?
-{} aynası konuşsa ona ne der?
-{} çalar saati konuşsa ona ne der?
+{ın} yatağı konuşsa ona ne derdi?
+{ın} telefonu konuşsa ona ne derdi?
+{ın} buzdolabı konuşsa ona ne derdi?
+{ın} ayakkabıları konuşsa ona ne derdi?
+{ın} aynası konuşsa ona ne derdi?
+{ın} çalar saati konuşsa ona ne derdi?
 {} televizyon kumandasını ele geçirince ne açar?
 {} yolculukta müziği seçerse ne çalar?
 {} toplu fotoğrafta nerede durur?
@@ -567,9 +567,9 @@ const KISISEL = `
 {ın} en sevdiği kitap hangisi?
 {ın} en sevdiği müzik türü hangisi?
 {ın} en sevdiği müzik grubu hangisi?
-{ın} en sevdiği komedyen hangisi?
+{ın} en sevdiği komedyen kim?
 {ın} en sevdiği spor dalı hangisi?
-{ın} en sevdiği futbolcu hangisi?
+{ın} en sevdiği futbolcu kim?
 {ın} en sevdiği masa oyunu hangisi?
 {ın} en sevdiği kart oyunu hangisi?
 {ın} en sevdiği telefon oyunu hangisi?
