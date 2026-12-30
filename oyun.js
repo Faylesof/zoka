@@ -26,6 +26,12 @@ const benzer = (a, b) => {
   if (sayilar(a) !== sayilar(b)) return false;
   const n = Math.min(a.length, b.length); return n >= 5 && uzak(a, b) <= (n >= 9 ? 2 : 1);
 };
+// Ada ek getirir: Can'ın, Ayşe'ye, Umut'u
+const taki = (ad, t) => {
+  if (!t) return ad;
+  const s = kucuk(ad).replace(/[^\p{L}]+$/u, ''), v = (s.match(/[aıoueiöü]/g) || ['e']).pop(), son = /[aıoueiöü]$/.test(s), i = { a: 'ı', 'ı': 'ı', e: 'i', i: 'i', o: 'u', u: 'u', 'ö': 'ü', 'ü': 'ü' }[v];
+  return ad + "'" + (t === 'ın' ? (son ? 'n' : '') + i + 'n' : (son ? 'y' : '') + (t === 'a' ? 'aıou'.includes(v) ? 'a' : 'e' : i));
+};
 const parca = s => s.split(/\s+/).map(sade).filter(Boolean);
 // Doğruyu ele veren her yazım: doğru cevabı içinde geçirmek ya da belirgin bir parçasını yazmak da sayılır
 const dogruMu = (f, q) => q.a.some(a => {
@@ -51,9 +57,17 @@ const an = () => (seq = Math.max(seq + 1, Date.now()));
 const kurucu = () => !!G;
 const canli = p => p.id === ben.id || Date.now() - p.gor < 14000;
 const oyuncular = () => Object.values(G.p);
+// "Kim bilir?" modu: soru odadaki birinin hakkındadır, doğru cevabı o kişi yazar. Bilgisayar şık eklemez, o yüzden en az 4 kişi gerekir.
+const kimMi = () => G.mod === 'kim';
+const enAz = () => kimMi() ? 4 : 2;
 function kaydet() { yaz('oda-' + kod, G); }
 function baslat() {
-  acikOzet = false;
+  acikOzet = false; G.kim = ''; G.say = {};
+  if (kimMi()) {
+    const hepsi = KISISEL.trim().split('\n'), g = new Set(al('gorulenkim', [])); let yeni = kar(hepsi.filter(x => !g.has(x)));
+    if (yeni.length < G.n) { yaz('gorulenkim', null); yeni = yeni.concat(kar(hepsi.filter(x => g.has(x)))); }
+    G.deste = yeni.slice(0, G.n).map(q => ({ c: 'Kim bilir?', q, a: [], d: [] })); return ilkTur();
+  }
   const oz = ozel().map(x => ({ c: 'Bizim sorular', q: x.q, a: [x.a], d: [] }));
   const hepsi = G.kat.flatMap(c => ayir(SORULAR[c] || '', c));
   const gorulen = new Set(al('gorulen', []));
@@ -64,14 +78,23 @@ function baslat() {
   const n = Math.max(G.n, oz.length), bas = Math.min(3, n - oz.length);
   G.deste = yeni.slice(0, n - oz.length);
   oz.forEach((q, i) => G.deste.splice(bas + Math.floor(i * (n - bas) / oz.length), 0, q));
+  ilkTur();
+}
+function ilkTur() {
   G.top = G.deste.length; G.no = 0; G.gid = Date.now().toString(36);
   for (const p of oyuncular()) { p.puan = 0; p.kandir = 0; p.yut = 0; p.bil = 0; }
   yeniTur();
 }
 function yeniTur() {
-  if (G.no >= G.top) { G.f = 'son'; G.bit = 0; yaz('ozel', null); return yay(); }
+  if (G.no >= G.top) { G.f = 'son'; G.bit = 0; if (!kimMi()) yaz('ozel', null); return yay(); }
   G.q = G.deste[G.no++]; G.f = 'yaz'; G.sahte = {}; G.oy = {}; G.kotu = {}; G.sec = []; G.kaz = {}; G.yem = kar(G.q.d);
-  if (G.q.c !== 'Bizim sorular') yaz('gorulen', [...new Set([...al('gorulen', []), G.q.q])]);
+  if (kimMi()) {
+    // Sıra, oyunda en az sorulan kişidedir; art arda aynı kişi gelmez
+    yaz('gorulenkim', [...new Set([...al('gorulenkim', []), G.q.q])]);
+    const a = oyuncular().filter(canli), b = a.filter(p => p.id !== G.kim), p = kar(b.length ? b : a).sort((x, y) => (G.say[x.id] || 0) - (G.say[y.id] || 0))[0];
+    G.kim = p.id; G.say[p.id] = (G.say[p.id] || 0) + 1; G.dn = {};
+    G.deste[G.no - 1] = G.q = { ...G.q, q: G.q.q.replace(/\{(.*?)\}/g, (m, t) => taki(p.ad, t)) };
+  } else if (G.q.c !== 'Bizim sorular') yaz('gorulen', [...new Set([...al('gorulen', []), G.q.q])]);
   G.sure = G.sy; G.bit = Date.now() + G.sure * 1000; yay();
 }
 // Kurucunun yazdığı soruların hazır yanlış cevabı yok: sayıysa yakın sayılar, değilse bankadan benzer uzunlukta cevaplar.
@@ -83,19 +106,21 @@ function yedekYem(c) {
     .map(x => [Math.abs(x.length - c.length) + 4 * Math.abs(x.split(' ').length - kel), x]).sort((a, b) => a[0] - b[0]).slice(0, 40).sort(() => Math.random() - .5).map(x => x[1]);
 }
 function oylama() {
+  // Kişi cevabını yazmadıysa ya da hiç yalan yoksa oylanacak bir şey olmaz
+  if (kimMi() && (!G.q.a.length || Object.keys(G.sahte).length < 2)) { G.f = 'sonuc'; G.bit = 0; return yay(); }
   const m = new Map();
   m.set(sade(G.q.a[0]), { t: duzgun(G.q.a[0]), by: [], ok: true });
-  for (const [id, t] of Object.entries(G.sahte)) { const k = sade(t); if (m.has(k)) m.get(k).by.push(id); else m.set(k, { t: duzgun(t), by: [id] }); }
+  for (const [id, t] of Object.entries(G.sahte)) { if (kimMi() && id === G.kim) continue; const k = sade(t); if (m.has(k)) m.get(k).by.push(id); else m.set(k, { t: duzgun(t), by: [id] }); }
   // Bilgisayar yalnızca şık sayısını 4'e tamamlar: 2 kişide 1 şık ekler, 3 kişi ve üstünde eklemez.
   const ekle = l => { for (const d of l) if (m.size < 4 && !dogruMu(d, G.q) && ![...m.values()].some(o => benzer(o.t, d))) m.set(sade(d), { t: duzgun(d), by: [] }); };
-  ekle(G.yem); if (m.size < 4) ekle(yedekYem(G.q.a[0]));
+  if (!kimMi()) ekle(G.yem); if (!kimMi() && m.size < 4) ekle(yedekYem(G.q.a[0]));
   G.sec = kar(m.values()); G.f = 'oy'; G.sure = G.so; G.bit = Date.now() + G.sure * 1000; yay();
 }
 function goster() {
   for (const [id, i] of Object.entries(G.oy)) {
     const o = G.sec[i]; if (!o || !G.p[id]) continue;
     const ver = (k, n) => { if (G.p[k]) { G.p[k].puan += n; G.kaz[k] = (G.kaz[k] || 0) + n; } };
-    if (o.ok) { ver(id, 1); G.p[id].bil = (G.p[id].bil || 0) + 1; } else G.p[id].yut = (G.p[id].yut || 0) + 1;
+    if (o.ok) { ver(id, 1); if (kimMi()) ver(G.kim, 1); G.p[id].bil = (G.p[id].bil || 0) + 1; } else G.p[id].yut = (G.p[id].yut || 0) + 1;
     if (!o.ok) for (const k of o.by) { ver(k, 2); if (G.p[k]) G.p[k].kandir++; }
   }
   G.f = 'sonuc'; G.bit = 0; yay();
@@ -116,18 +141,26 @@ function isle(m) {
     if (G.f === 'yaz') {
       // İlk kabul edilen yalan kilitlenir
       const f = typeof m.f === 'string' ? duzgun(m.f) : '';
-      if (sade(f) && G.sahte[m.id] == null && G.kotu[m.id] !== m.d) {
-        if (dogruMu(f, G.q) || Object.values(G.sahte).some(x => benzer(x, f))) G.kotu[m.id] = m.d; else G.sahte[m.id] = f;
+      if (kimMi() && m.id === G.kim) {
+        if (sade(f) && G.sahte[m.id] == null) {
+          G.q.a = [f]; G.deste[G.no - 1] = G.q; G.sahte[m.id] = f; degisti = true;
+          // Gerçeği önceden tutturmuş yalanlar geri çevrilir, sahibi başka bir şey yazar
+          for (const [id, t] of Object.entries(G.sahte)) if (id !== m.id && dogruMu(t, G.q)) { delete G.sahte[id]; G.kotu[id] = G.dn[id]; }
+        }
+      } else if (sade(f) && G.sahte[m.id] == null && G.kotu[m.id] !== m.d) {
+        if (dogruMu(f, G.q) || Object.values(G.sahte).some(x => benzer(x, f))) G.kotu[m.id] = m.d; else { G.sahte[m.id] = f; if (kimMi()) G.dn[m.id] = m.d; }
         degisti = true;
       }
-    } else if (G.f === 'oy' && Number.isInteger(m.o) && G.sec[m.o] && !G.sec[m.o].by.includes(m.id) && G.oy[m.id] == null) { G.oy[m.id] = m.o; degisti = true; }
+    } else if (G.f === 'oy' && !(kimMi() && m.id === G.kim) && Number.isInteger(m.o) && G.sec[m.o] && !G.sec[m.o].by.includes(m.id) && G.oy[m.id] == null) { G.oy[m.id] = m.o; degisti = true; }
   }
   if (degisti) { hepsiMi(); yay(); }
 }
 function hepsiMi() {
   if (G.f !== 'yaz' && G.f !== 'oy') return;
   const a = oyuncular().filter(canli), kim = G.f === 'yaz' ? G.sahte : G.oy;
-  if (a.length > 1 && a.every(p => kim[p.id] != null) && G.bit - Date.now() > 1200) G.bit = Date.now() + 1200;
+  const sor = kimMi() && G.p[G.kim];
+  if (sor && G.f === 'yaz' && kim[G.kim] == null && sor.gor) return;
+  if (a.length > 1 && a.every(p => kim[p.id] != null || G.f === 'oy' && sor === p) && G.bit - Date.now() > 1200) G.bit = Date.now() + 1200;
 }
 /* ---------- Oda emojileri: kalıcı değil, gelen gösterir ---------- */
 const EMO = ['😂', '😱', '🤔', '😎', '😡', '👏', '❤️', '🐟'];
@@ -167,11 +200,11 @@ function sohbetBoy() { const v = window.visualViewport, s = $('sohbet'); if (!v 
 if (window.visualViewport) for (const x of ['resize', 'scroll']) visualViewport.addEventListener(x, sohbetBoy);
 function gorunum() {
   const acik = G.f === 'sonuc', kim = G.f === 'yaz' ? G.sahte : G.oy;
-  const s = { k: 's', s: an(), f: G.f, kur: ben.id, tur: G.gid ? turAdi() : '', no: G.no, top: G.top, sure: G.sure, kal: G.bit ? Math.max(0, G.bit - Date.now()) : 0, at: Object.keys(G.at), n: G.n,
-    p: oyuncular().map(p => ({ id: p.id, ad: p.ad, av: p.av, puan: p.puan, kan: p.kandir, yut: p.yut || 0, bil: p.bil || 0, var: canli(p), ok: (G.f === 'yaz' || G.f === 'oy') && kim[p.id] != null, kaz: acik ? G.kaz[p.id] || 0 : 0 })) };
+  const s = { k: 's', s: an(), f: G.f, kur: ben.id, tur: G.gid ? turAdi() : '', no: G.no, top: G.top, sure: G.sure, kal: G.bit ? Math.max(0, G.bit - Date.now()) : 0, at: Object.keys(G.at), n: G.n, mod: G.mod || 'bilgi', kim: kimMi() && G.f !== 'lobi' && G.f !== 'son' ? G.kim : '',
+    p: oyuncular().map(p => ({ id: p.id, ad: p.ad, av: p.av, puan: p.puan, kan: p.kandir, yut: p.yut || 0, bil: p.bil || 0, var: canli(p), ok: (G.f === 'yaz' || G.f === 'oy') && (kim[p.id] != null || G.f === 'oy' && kimMi() && p.id === G.kim), kaz: acik ? G.kaz[p.id] || 0 : 0 })) };
   if (G.q && G.f !== 'lobi' && G.f !== 'son') { s.c = G.q.c; s.q = G.q.q; }
   if (G.f === 'yaz') s.kotu = G.kotu;
-  if (G.f === 'son') s.ozet = G.deste.map(q => ({ q: q.q, a: duzgun(q.a[0]) }));
+  if (G.f === 'son') s.ozet = G.deste.filter(q => q.a.length).map(q => ({ q: q.q, a: duzgun(q.a[0]) }));
   if (G.f === 'oy') s.sec = G.sec.map(o => ({ t: o.t }));
   if (acik) s.sec = G.sec.map((o, i) => ({ t: o.t, ok: !!o.ok, by: o.by, sc: Object.keys(G.oy).filter(k => G.oy[k] === i) }));
   return s;
@@ -222,7 +255,7 @@ async function uyanik() { try { if (!document.hidden && kod && (!kilit || kilit.
 document.addEventListener('visibilitychange', () => { uyanik(); if (!document.hidden && kod) setTimeout(yolla, 1500); });
 function cik(not) {
   if (oda) { const o = oda, son = kurucu() ? { k: 'kapat', kur: ben.id } : { k: 'p', id: ben.id, git: 1 }; oda.gonder(son); setTimeout(() => o.gonder(son), 250); setTimeout(() => o.kapat(), 700); }
-  if (kurucu()) { if (G.f !== 'lobi') yaz('ozel', null); yaz('oda-' + kod, null); }
+  if (kurucu()) { if (G.f !== 'lobi' && !kimMi()) yaz('ozel', null); yaz('oda-' + kod, null); }
   sohbetSil(); clearInterval(saat); kod = ''; oda = G = S = null; atildi = false; kilit && kilit.release && kilit.release().catch(() => {}); kilit = null;
   history.replaceState(null, '', location.pathname + location.search); ciz(); if (typeof not === 'string') hata(not);
 }
@@ -237,6 +270,7 @@ const kisiAv = id => { const p = S.p.find(x => x.id === id); return p ? yuz(p.av
 const X = '<button class="x" data-a="cik" aria-label="Çık">' + IK.x + '</button>';
 let mod = 'kur';
 const SOZ = { biz: ['Biz kimmiyiz', 'bizde birileriyiz'], nasil: ['Nasıl oynanır', 'şuna da tıklama be kardeşim'] };
+const adi = id => (S.p.find(x => x.id === id) || { ad: 'ayrılan oyuncu' }).ad;
 const ad = id => { const p = S.p.find(x => x.id === id); return p ? esc(p.ad) : 'ayrılan oyuncu'; };
 const baglanti = () => location.origin + location.pathname + '#' + kod;
 let davetKodu = '';
@@ -261,17 +295,20 @@ function giris() {
 }
 function qr() { const q = qrcode(0, 'M'); q.addData(baglanti()); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
 const secim = (a, dizi, deger, yazi) => `<div class="chips">${dizi.map(v => `<button data-a="${a}" data-v="${v}" class="${v === deger ? 'on' : ''}" aria-pressed="${v === deger}">${yazi(v)}</button>`).join('')}</div>`;
+const KIM_NOT = 'Sorular sizin hakkınızda. Sorulan kişi gerçeği yazar, diğerleri onun ağzından yalan uydurur. En az 4 kişi gerekir.';
 function lobi() {
   let h = `<div class="kutu inv"><div class="qr">${qr()}</div><div><p>Oyun kodu</p><p class="code">${kod}</p><button class="g" data-a="davet">Davet linki gönder</button></div></div>`;
-  if (!kurucu()) return h + `<div class="wait" style="padding:4px 0 0"><p class="big">İçeridesin</p><p>Oyunu kuran kişi başlatınca soru burada açılacak.</p></div>${lobiOda()}`;
-  const basla = `<button class="b" data-a="basla" id="basla" ${S.p.length < 2 ? 'disabled' : ''}>${S.p.length < 2 ? 'En az 2 oyuncu gerekli' : 'Oyunu başlat'}</button>`;
+  if (!kurucu()) return h + `<div class="wait" style="padding:4px 0 0"><p class="big">İçeridesin</p><p>${S.mod === 'kim' ? KIM_NOT : 'Oyunu kuran kişi başlatınca soru burada açılacak.'}</p></div>${lobiOda()}`;
+  const basla = `<button class="b" data-a="basla" id="basla" ${S.p.length < enAz() ? 'disabled' : ''}>${S.p.length < enAz() ? `En az ${enAz()} oyuncu gerekli` : 'Oyunu başlat'}</button>`;
   h += `<div class="chips" role="group" aria-label="Görünüm"><button data-a="gor" data-v="ayar" class="${odaAcik ? '' : 'on'}" aria-pressed="${!odaAcik}">Ayarlar</button><button data-a="gor" data-v="oda" class="${odaAcik ? 'on' : ''}" aria-pressed="${odaAcik}">Odayı gör (${S.p.length})</button></div>`;
   if (odaAcik) return h + lobiOda() + basla;
   const ol = ozel(), oz = ol.length;
-  return h + `<h3>Soru sayısı</h3>${secim('n', [5, 10, 15, 20], G.n, v => v)}
+  const k = kimMi();
+  return h + `<h3>Oyun modu</h3>${secim('tip', ['bilgi', 'kim'], k ? 'kim' : 'bilgi', v => v === 'kim' ? 'Kim bilir?' : 'Bilgi oyunu')}${k ? `<p style="text-align:center">${KIM_NOT}</p>` : ''}
+  <h3>Soru sayısı</h3>${secim('n', [5, 10, 15, 20], G.n, v => v)}
   <h3>Cevap yazma süresi</h3>${secim('sy', [45, 75, 120], G.sy, v => v + ' sn')}
-  <h3>Konular</h3><div class="kat">${Object.keys(SORULAR).map(c => `<button data-a="kat" data-v="${c}" style="--c:${KAT[c][1]};--d:${KAT[c][2]}" class="${G.kat.includes(c) ? 'on' : ''}" aria-pressed="${G.kat.includes(c)}"><span>${KAT[c][0]}</span>${c}</button>`).join('')}</div>
-  <details ${acikOzel ? 'open' : ''} id="ozelk"><summary>Kendi sorularını ekle${oz ? ' (' + oz + ')' : ''}</summary><form id="ozf" class="list"><label>Soru<input type="text" id="ozs" maxlength="200" placeholder="Babam böyle pasta yapmayı nerden öğrendi" autocomplete="off"></label><label>Doğru cevap<input type="text" id="ozc" maxlength="60" placeholder="doktor otker" autocomplete="off" autocapitalize="none"></label><button class="g">Soruyu ekle</button><p>Eklediğin sorular ilk yarışmada çıkar, yarışma bitince silinir.</p></form>${oz ? `<ul class="ozl">${ol.map((x, i) => `<li><span>${esc(x.q)}<b>${esc(duzgun(x.a))}</b></span><button data-a="ozsil" data-v="${i}" aria-label="Soruyu sil">✕</button></li>`).join('')}</ul>` : ''}</details>
+  ${k ? '' : `<h3>Konular</h3><div class="kat">${Object.keys(SORULAR).map(c => `<button data-a="kat" data-v="${c}" style="--c:${KAT[c][1]};--d:${KAT[c][2]}" class="${G.kat.includes(c) ? 'on' : ''}" aria-pressed="${G.kat.includes(c)}"><span>${KAT[c][0]}</span>${c}</button>`).join('')}</div>
+  <details ${acikOzel ? 'open' : ''} id="ozelk"><summary>Kendi sorularını ekle${oz ? ' (' + oz + ')' : ''}</summary><form id="ozf" class="list"><label>Soru<input type="text" id="ozs" maxlength="200" placeholder="Babam böyle pasta yapmayı nerden öğrendi" autocomplete="off"></label><label>Doğru cevap<input type="text" id="ozc" maxlength="60" placeholder="doktor otker" autocomplete="off" autocapitalize="none"></label><button class="g">Soruyu ekle</button><p>Eklediğin sorular ilk yarışmada çıkar, yarışma bitince silinir.</p></form>${oz ? `<ul class="ozl">${ol.map((x, i) => `<li><span>${esc(x.q)}<b>${esc(duzgun(x.a))}</b></span><button data-a="ozsil" data-v="${i}" aria-label="Soruyu sil">✕</button></li>`).join('')}</ul>` : ''}</details>`}
   ${basla}`;
 }
 const soru = () => `<div class="q"><p>${esc(S.c)}</p><h2>${esc(S.q)}</h2></div>`;
@@ -284,35 +321,38 @@ function odaKutu(durum) {
   <div class="emo" role="group" aria-label="Odaya emoji at">${EMO.map(e => `<button data-a="emoji" data-v="${e}" aria-label="${e} at">${e}</button>`).join('')}</div>`;
 }
 const lobiOda = () => odaKutu(p => !p.var ? ['yok', 'bağlı değil'] : ['in', p.id === S.kur ? 'kurucu' : 'geldi']);
-const odam = () => odaKutu(p => p.ok ? ['in', 'hazır'] : ['yok', p.var ? 'yazıyor…' : 'bağlı değil']) + `<p style="text-align:center">${S.p.filter(p => p.ok).length} / ${S.p.length} kişi yalanını yazdı</p>`;
+const odam = () => odaKutu(p => p.ok ? ['in', 'hazır'] : ['yok', p.var ? 'yazıyor…' : 'bağlı değil']) + `<p style="text-align:center">${S.p.filter(p => p.ok).length} / ${S.p.length} kişi ${S.kim ? 'cevabını' : 'yalanını'} yazdı</p>`;
 const odada = () => S.f === 'yaz' && S.p.some(p => p.id === ben.id && p.ok);
 function yazma() {
   if (odada()) return soru() + cubuk + odam();
-  const g = !!sahte;
-  return soru() + cubuk + (uyari && !g ? `<p class="warn" role="alert">${uyari}</p>` : '') + `<form id="f" class="list"><input type="text" id="cevap" maxlength="60" placeholder="inandırıcı bir yalan yaz" aria-label="Uydurma cevabın" autocomplete="off" autocapitalize="none" enterkeyhint="send" ${g ? 'readonly' : ''}><button class="b" ${g ? 'disabled' : ''}>${g ? 'Gönderiliyor…' : 'Oltayı at'}</button></form>`;
+  const g = !!sahte, b = S.kim === ben.id;
+  return soru() + cubuk + (S.kim ? `<p style="text-align:center">${b ? 'Bu soru senin hakkında. Gerçek cevabını yaz, arkadaşların bulmaya çalışacak.' : `Gerçeği ${ad(S.kim)} yazıyor. Sen onun ağzından bir yalan uydur.`}</p>` : '') + (uyari && !g ? `<p class="warn" role="alert">${uyari}</p>` : '') + `<form id="f" class="list"><input type="text" id="cevap" maxlength="60" placeholder="${b ? 'gerçek cevabın' : 'inandırıcı bir yalan yaz'}" aria-label="${b ? 'Gerçek cevabın' : 'Uydurma cevabın'}" autocomplete="off" autocapitalize="none" enterkeyhint="send" ${g ? 'readonly' : ''}><button class="b" ${g ? 'disabled' : ''}>${g ? 'Gönderiliyor…' : b ? 'Cevabı gönder' : 'Oltayı at'}</button></form>`;
 }
 function oylamaEk() {
-  const benim = sade(sahte);
-  return soru() + cubuk + `<h3 style="margin:0">${oy == null ? 'Sence hangisi doğru?' : 'Seçimini yaptın, diğerleri bekleniyor'}</h3><div class="list">${S.sec.map((o, i) => benim && sade(o.t) === benim ? `<button class="o me" disabled>${esc(o.t)}<small>Bu senin yalanın</small></button>` : `<button class="o ${oy === i ? 'on' : ''}" data-a="oy" data-v="${i}" aria-pressed="${oy === i}" ${oy == null ? '' : 'disabled'}>${esc(o.t)}</button>`).join('')}</div>`;
+  const benim = sade(sahte), b = S.kim === ben.id;
+  return soru() + cubuk + `<h3 style="margin:0">${b ? 'Bakalım seni ne kadar tanıyorlar' : oy == null ? S.kim ? `${esc(taki(adi(S.kim), 'ın'))} gerçek cevabı hangisi?` : 'Sence hangisi doğru?' : 'Seçimini yaptın, diğerleri bekleniyor'}</h3><div class="list">${S.sec.map((o, i) => benim && sade(o.t) === benim ? `<button class="o me" disabled>${esc(o.t)}<small>${b ? 'Senin gerçek cevabın' : 'Bu senin yalanın'}</small></button>` : `<button class="o ${oy === i ? 'on' : ''}" data-a="oy" data-v="${i}" aria-pressed="${oy === i}" ${oy == null && !b ? '' : 'disabled'}>${esc(o.t)}</button>`).join('')}</div>`;
 }
 const tablo = p => `<div class="tab">${[...p].sort((a, b) => b.puan - a.puan).map(x => `<div>${yuz(x.av)}<span>${esc(x.ad)}</span>${x.kaz ? `<i>+${x.kaz}</i>` : ''}<b>${x.puan}</b></div>`).join('')}</div>`;
 function bana(i) {
   if (!S.p.some(p => p.id === ben.id)) return '';
   const n = S.sec.filter(o => !o.ok && o.by.includes(ben.id)).reduce((t, o) => t + o.sc.length, 0), d = S.sec.some(o => o.ok && o.sc.includes(ben.id)), y = S.sec.find(o => !o.ok && o.sc.includes(ben.id));
+  if (S.kim === ben.id) { const t = S.sec.find(o => o.ok).sc.length; return `<div class="kutu bana" style="--i:${i}">${t ? `<b>${t} kişi seni tanıdı!</b><span class="pill">${t} puan</span>` : '<b>Kimse seni tanıyamadı!</b>'}</div>`; }
   return `<div class="kutu bana" style="--i:${i}">${n ? `<div class="rib k">Harikasın</div><b>${n} kişiye yutturdun!</b><span class="pill">${n * 2} puan</span>` : ''}${d ? '<b>Doğru cevabı bildin</b><span class="pill">1 puan</span>' : ''}${y ? '<b>Zokayı yuttun!</b>' : !n && !d ? '<b>Bu tur puan yok</b>' : ''}</div>`;
 }
 function sonuc() {
+  const ileri = kurucu() ? `<button class="b" data-a="sonraki">${S.no >= S.top ? 'Kazananı göster' : 'Sıradaki soru'}</button>` : '';
+  if (!S.sec.length) return soru() + `<div class="wait"><p class="big">Bu soru geçildi</p><p>Oylama için yeterli cevap yazılmadı.</p></div><h3>Puanlar</h3>${tablo(S.p)}${ileri}`;
   const l = S.sec.filter(o => o.ok).concat(S.sec.filter(o => !o.ok && (o.by.length || o.sc.length)).sort((a, b) => b.sc.length - a.sc.length));
   const enCok = Math.max(0, ...l.filter(o => !o.ok && o.by.length).map(o => o.sc.length));
   const kart = (o, i) => {
     const bas = `<div class="o ${o.ok ? 'true' : o.sc.length ? 'bait' : ''}`, st = `" style="--i:${i}">`, kim = o.sc.length ? `<div class="kim">${o.sc.map(kisiAv).join('')}</div>` : '';
-    if (o.ok) return bas + st + `<small>Doğru cevap</small><span class="dc">${esc(o.t)}</span><small>${o.sc.length ? 'Bilen: ' + o.sc.map(ad).join(', ') : 'Kimse bilemedi!'}</small>${kim}</div>`;
+    if (o.ok) return bas + st + `<small>${S.kim ? esc(taki(adi(S.kim), 'ın')) + ' gerçek cevabı' : 'Doğru cevap'}</small><span class="dc">${esc(o.t)}</span><small>${o.sc.length ? 'Bilen: ' + o.sc.map(ad).join(', ') : 'Kimse bilemedi!'}</small>${kim}</div>`;
     const yutan = `<small>${o.sc.length ? 'Yutan: ' + o.sc.map(ad).join(', ') : 'Kimse yutmadı'}</small>${kim}</div>`;
     if (o.by.length && enCok && o.sc.length === enCok) return bas + ' enc' + st + `<span class="rib m">En çok yutturan</span><span class="isim">${kisiAv(o.by[0])}${o.by.map(ad).join(', ')}</span>${esc(o.t)}${yutan}`;
     return bas + (o.by.length ? ' yan' : '') + st + `${o.by.length ? kisiAv(o.by[0]) : ''}${esc(o.t)}<small>${o.by.length ? 'Uyduran: ' + o.by.map(ad).join(', ') : 'Oyunun yemi'}</small>${yutan}`;
   };
   return soru() + `<div class="list rev">${l.map(kart).join('')}</div>
-  ${bana(l.length)}<h3>Puanlar</h3>${tablo(S.p)}${kurucu() ? `<button class="b" data-a="sonraki">${S.no >= S.top ? 'Kazananı göster' : 'Sıradaki soru'}</button>` : ''}`;
+  ${bana(l.length)}<h3>Puanlar</h3>${tablo(S.p)}${ileri}`;
 }
 const TAC = '<svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30L2 8l12 9L24 2l10 15 12-9-2 22z" fill="#ffc93c" stroke="#d17a08" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="22" r="4" fill="#ff5fa8"/></svg>';
 function son() {
@@ -347,7 +387,7 @@ function sayac() {
   const k = bitis && !kop ? Math.max(0, bitis - Date.now()) : 0, b = $('bar');
   if ($('sn')) { const n = Math.ceil(k / 1000); $('sn').textContent = bitis ? (n / 60 | 0) + ':' + String(n % 60).padStart(2, '0') : ''; $('sn').classList.toggle('low', !!bitis && k < 10000); }
   if ($('sohbet').open) {
-    const is = S && !S.p.some(p => p.id === ben.id && p.ok) && (S.f === 'yaz' && !sahte ? 'Yalanını yazmadın' : S.f === 'oy' && oy == null ? 'Oy vermedin' : '');
+    const is = S && !S.p.some(p => p.id === ben.id && p.ok) && (S.f === 'yaz' && !sahte ? S.kim ? 'Cevabını yazmadın' : 'Yalanını yazmadın' : S.f === 'oy' && oy == null ? 'Oy vermedin' : '');
     set($('sd'), !oda.bagli() ? 'Bağlanıyor…' : is ? is + ' ' + $('sn').textContent : '');
   }
   if (b) { b.firstChild.style.transform = `scaleX(${Math.min(1, k / 1000 / S.sure)})`; b.classList.toggle('low', k < 10000); }
@@ -370,11 +410,11 @@ const EYLEM = {
   katil() { const k = kodAl(); if (k && adAl()) gir(k); },
   cik() { if (!kurucu() || confirm('Oyunu sen kurdun. Çıkarsan oyun herkes için biter.')) cik(); },
   async davet() { try { if (navigator.share) await navigator.share({ title: 'Zoka', text: 'Zoka oynuyoruz, katıl:', url: baglanti() }); else { await navigator.clipboard.writeText(baglanti()); document.querySelector('[data-a=davet]').textContent = 'Link kopyalandı'; } } catch (e) { if (e.name !== 'AbortError') prompt('Bu linki gönder:', baglanti()); } },
-  n(v) { G.n = +v; yay(); }, sy(v) { G.sy = +v; yay(); },
+  tip(v) { G.mod = v; yay(); }, n(v) { G.n = +v; yay(); }, sy(v) { G.sy = +v; yay(); },
   kat(v) { const i = G.kat.indexOf(v); if (i < 0) G.kat.push(v); else if (G.kat.length > 1) G.kat.splice(i, 1); yay(); },
   ozsil(v) { const l = ozel(); l.splice(+v, 1); yaz('ozel', l); yay(); },
   at(v) { G.at[v] = 1; delete G.p[v]; yay(); },
-  basla() { if (oyuncular().length < 2) return; ozelEkle(); baslat(); }, sonraki() { if (G.f === 'sonuc') yeniTur(); }, tekrar() { G.f = 'lobi'; G.bit = 0; G.deste = []; G.q = null; G.sec = []; G.sahte = {}; G.yem = []; for (const p of oyuncular()) if (!canli(p)) delete G.p[p.id]; yay(); },
+  basla() { if (oyuncular().length < enAz()) return; ozelEkle(); baslat(); }, sonraki() { if (G.f === 'sonuc') yeniTur(); }, tekrar() { G.f = 'lobi'; G.bit = 0; G.deste = []; G.q = null; G.sec = []; G.sahte = {}; G.yem = []; for (const p of oyuncular()) if (!canli(p)) delete G.p[p.id]; yay(); },
   emoji(v) { if (Date.now() - sonEmoji < 250) return; sonEmoji = Date.now(); emojiYolla(ben.id, v); },
   oy(v) { if (oy != null) return; oy = +v; sakla(); yolla(); ciz(); }
 };
