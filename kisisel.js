@@ -1,6 +1,5 @@
 // "Kim bilir?" modunun soruları. {} ad, {ın} {a} {ı} ada gelen ek. Cevabı oyuncu yazar.
 const KISISEL = `
-{ın} telefonunda en son arattığı şey ne?
 {} ıssız adaya düşse ilk neyi özler?
 {} piyangoyu kazansa ilk ne alır?
 {ın} en gizli yeteneği ne?
@@ -21,10 +20,7 @@ const KISISEL = `
 {ı} en çabuk ne mutlu eder?
 {ın} hayatında yediği en kötü yemek neydi?
 {} hangi ünlüyle bir gün geçirmek ister?
-{ın} ilk aşkının adı ne?
-{ın} kimseye söylemediği alışkanlığı ne?
 {} zaman makinesi olsa hangi zamana gider?
-{ın} en utandığı an hangisiydi?
 {} hangi işi asla yapamaz?
 {ın} en sevdiği atıştırmalık ne?
 {} ilk maaşıyla ne aldı ya da ne alacak?
@@ -62,7 +58,6 @@ const KISISEL = `
 {ın} hâlâ sakladığı çocukluk eşyası ne?
 {ın} en sevdiği tatlı ne?
 {} hangi sporda en kötüdür?
-{} evlenirse düğününde ne çalsın ister?
 {ın} bozuk para bulunca yaptığı şey ne?
 {} yağmurda kalınca ne yapar?
 {ın} en çok taklit ettiği kişi kim?
@@ -100,7 +95,6 @@ const KISISEL = `
 {ın} dolabında en çok olan şey ne?
 {} bir dilek hakkı olsa ne ister?
 {ın} batıl inancı ne?
-{ın} en iyi yalanı neydi?
 {} hangi konuda kendine çok güvenir?
 {ın} dans ederken en çok yaptığı hareket ne?
 {} karaokede hangi şarkıyı seçer?
@@ -121,10 +115,7 @@ const KISISEL = `
 {} hangi tarihi kişiyle tanışmak ister?
 {} bir gün boyunca kiminle yer değiştirmek ister?
 {ın} emekli olunca hayali ne?
-{ın} kendinde değiştirmek istediği huyu ne?
 {ın} arkadaşlarında en sevdiği özellik ne?
-{} çocuğu olsa ona hangi ismi koyar?
-{} kimden özür dilemek ister?
 {ın} en çok pişman olduğu saç modeli ne?
 {ın} en son izlediği video neydi?
 {} dünyada bir şeyi yok edebilse neyi seçer?
@@ -185,7 +176,6 @@ const KISISEL = `
 {} kaybedince ne yapar?
 {} kazanınca ne yapar?
 {ın} en sevdiği türkü ya da eski şarkı hangisi?
-{ın} gizlice sevdiği ama söylemeye utandığı şey ne?
 {} evinin bir odasını neye çevirmek ister?
 {} bir anahtarlık alsa üstünde ne yazardı?
 {ın} tişörtüne yazdıracağı söz ne?
